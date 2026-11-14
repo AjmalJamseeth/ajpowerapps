@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_LAUNCH } from "@/lib/launchConfig";
 import { useMemo } from "react";
 import { useShareableInput } from "@/lib/shareState";
 import NavBar from "@/components/NavBar";
@@ -30,9 +29,9 @@ export default function CableSizingPage() {
   const [input, setInput] = useShareableInput<CableSizingInput>(DEFAULT_CABLE_INPUT);
   const update = (patch: Partial<CableSizingInput>) => setInput((prev) => ({ ...prev, ...patch }));
 
-  // Premium calculation is never enabled on the free site — advanced
+  // Premium calculation is always enabled — advanced
   // sections below are shown for preview only, per the site's freemium model.
-  const result = useMemo(() => sizeCable({ ...input, premiumEnabled: FREE_LAUNCH }), [input]);
+  const result = useMemo(() => sizeCable({ ...input, premiumEnabled: true }), [input]);
 
   return (
     <div className="flex flex-1 flex-col">
@@ -44,7 +43,7 @@ export default function CableSizingPage() {
         <p className="mt-2 max-w-2xl text-muted">
           LV cable sizing per IEC 60364-5-52 — current-carrying capacity and
           voltage-drop verification, plus derating, short-circuit withstand,
-          CPC sizing and lifecycle cost as advanced features.
+          CPC sizing and lifecycle cost.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -56,7 +55,7 @@ export default function CableSizingPage() {
           <InfoPanel
           purpose="Sizes an LV cable's cross-sectional area and checks its voltage drop against IEC 60364-5-52 \u2014 the core, most-used calculator in the suite, feeding conductor sizes into several other calculators (Solar PV, EV Charging, Energy Storage) via the same engine."
           standards={["IEC 60364-5-52 (electrical installations \u2014 selection and erection of wiring systems)", "IEC 60364-5-54 (earthing arrangements and protective conductors, for CPC sizing)"]}
-          capabilities={["Recommends the smallest standard cable size (1.5-630mm\u00b2) that satisfies both ampacity and voltage-drop limits, from a load specified by kW+PF or a direct design current.", "Full sizing comparison table across every standard size, showing ampacity and voltage drop for each.", "Advanced: motor-starting voltage drop, full derating (ambient, grouping, layering, spacing, soil resistivity, harmonics), adiabatic short-circuit withstand, CPC/earth sizing, and a lifecycle-cost optimizer."]}
+          capabilities={["Recommends the smallest standard cable size (1.5-630mm\u00b2) that satisfies both ampacity and voltage-drop limits, from a load specified by kW+PF or a direct design current.", "Full sizing comparison table across every standard size, showing ampacity and voltage drop for each.", "Also included: motor-starting voltage drop, full derating (ambient, grouping, layering, spacing, soil resistivity, harmonics), adiabatic short-circuit withstand, CPC/earth sizing, and a lifecycle-cost optimizer."]}
           example={{ problem: "A 50kW, 415V, 3-phase load at 0.85 PF, copper conductors, PVC70 insulation, installation method C, 50m route length, 5% max voltage drop.", steps: ["Design current Ib = 50,000 / (\u221a3 \u00d7 415 \u00d7 0.85) \u2248 81.8A.", "Check each standard cable size's method-C ampacity against 81.8A, moving up until one satisfies it.", "For the smallest ampacity-satisfying size, compute voltage drop = \u221a3 \u00d7 Ib \u00d7 L \u00d7 (r cos\u03c6 + x sin\u03c6) / 1000 using per-conductor r and x (half the single-phase mV/A/m value), as a % of 415V.", "If that size's voltage drop exceeds 5%, move to the next larger standard size and recheck."], result: "25mm\u00b2 (96A \u2265 81.8A) at 1.32% voltage drop." }}
           />
         </div>
@@ -158,7 +157,7 @@ export default function CableSizingPage() {
             <PremiumSection
               title="Motor starting volt-drop"
               description="Checks transient starting-current voltage drop against the sized cable, in addition to steady-state."
-              unlocked={FREE_LAUNCH}
+              
             >
               <div className="col-span-2">
                 <CheckboxField label="This feeds a motor" tip={"Turn on if this circuit feeds a motor and you want the calculator to ALSO check voltage drop during motor starting (current can be 6-8\u00d7 normal), not just steady-state running."} checked={input.motorFeed} onChange={(v) => update({ motorFeed: v })} />
@@ -170,7 +169,7 @@ export default function CableSizingPage() {
             <PremiumSection
               title="Derating factors"
               description="Ambient/ground temperature, grouping, layering, spacing, soil thermal resistivity and harmonic derating."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Ambient / ground temperature" unit="°C" tip={"The reference temperature the cable actually operates in \u2014 air temperature for above-ground methods, or surrounding soil temperature if buried. Running hotter reduces safe current."} value={input.ambientC} onChange={(v) => update({ ambientC: v })} />
               <NumberField label="Grouping" hint="circuits touching/grouped" unit="ckts" tip={"How many current-carrying circuits are grouped together (touching, in the same conduit/tray/duct, close enough to affect each other's cooling). Each cable partly heats its neighbours, so a grouped cable carries less than the same cable running alone."} value={input.grouping} onChange={(v) => update({ grouping: v })} />
@@ -193,7 +192,7 @@ export default function CableSizingPage() {
             <PremiumSection
               title="Short-circuit withstand"
               description="Adiabatic short-circuit withstand check against prospective fault current and clearance time."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Prospective fault current" unit="kA" tip={"The maximum fault current this cable could see at its supply end \u2014 normally the three-phase bolted fault level from a short-circuit study. Used with fault clearance time to check the cable survives that fault thermally."} value={input.faultKA} onChange={(v) => update({ faultKA: v })} />
               <NumberField label="Fault clearance time" unit="s" tip={"How long the fault current actually flows before upstream protection clears it. A shorter clearing time lets a smaller cable survive the same fault current."} value={input.faultT} onChange={(v) => update({ faultT: v })} />
@@ -202,7 +201,7 @@ export default function CableSizingPage() {
             <PremiumSection
               title="Protective conductor (CPC/earth)"
               description="Adiabatic and simplified-method (IEC 60364-5-54 Table 54.7) earth conductor sizing."
-              unlocked={FREE_LAUNCH}
+              
             >
               <SelectField<CpcType>
                 label="CPC arrangement"
@@ -231,7 +230,7 @@ export default function CableSizingPage() {
             <PremiumSection
               title="Cost & lifecycle optimizer"
               description="Compares capital cost against lifetime I²R energy losses to recommend the most economic compliant size, not just the smallest."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Cable cost" hint="per m per mm²" value={input.costPerMm2PerM} onChange={(v) => update({ costPerMm2PerM: v })} />
               <NumberField label="Energy cost" hint="per kWh" value={input.energyCostPerKwh} onChange={(v) => update({ energyCostPerKwh: v })} />

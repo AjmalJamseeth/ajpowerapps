@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_LAUNCH } from "@/lib/launchConfig";
 import { useMemo, useState } from "react";
 import NavBar from "@/components/NavBar";
 import { NumberField, SelectField, Section } from "@/components/fields";
@@ -44,7 +43,7 @@ export default function MaxDemandPage() {
         phase,
         powerFactor,
         categories,
-        premiumEnabled: FREE_LAUNCH, // multi-board/transformer sizing is an advanced feature — preview only
+        premiumEnabled: true, // multi-board/transformer sizing
         numBoards,
         siteDiversityPct,
         growthMarginPct,
@@ -74,7 +73,7 @@ export default function MaxDemandPage() {
           <InfoPanel
           purpose={"Estimates a facility's diversified maximum demand from a load-category schedule — the design current and switchgear/transformer sizing basis, rather than sizing for the (much higher, unrealistic) sum of every connected load's full nameplate rating simultaneously."}
           standards={["General design practice for load-category demand factors (confirm against your local code or utility rules, e.g. IET On-Site Guide, DEWA/ADDC regulations, NEC Art. 220). Note: the IEC 61439 \"rated diversity factor\" applies to switchgear assemblies, not to load categories.", "IEC 60364-7-722 (EV charging diversity requirements)"]}
-          capabilities={["Per-category connected load and demand factor for 8 common categories (lighting, sockets, HVAC, heating, motors, cooking, EV charging, other).", "Total connected load, diversified maximum demand, effective diversity factor, and design current.", "Recommended main switch/breaker from standard IEC frame sizes.", "Advanced: multi-board site aggregation with a further site-level diversity factor and future growth margin, producing a recommended transformer size."]}
+          capabilities={["Per-category connected load and demand factor for 8 common categories (lighting, sockets, HVAC, heating, motors, cooking, EV charging, other).", "Total connected load, diversified maximum demand, effective diversity factor, and design current.", "Recommended main switch/breaker from standard IEC frame sizes.", "Also included: multi-board site aggregation with a further site-level diversity factor and future growth margin, producing a recommended transformer size."]}
           example={{ problem: "A site has 4 load categories: 100kW lighting at 90% DF, 80kW sockets at 70% DF, 150kW HVAC at 80% DF, and 200kW motors at 75% DF, on a 415V 3-phase supply at 0.9 assumed PF.", steps: ["Demand per category = connected load × demand factor: lighting 90kW, sockets 56kW, HVAC 120kW, motors 150kW.", "Total connected load = 100+80+150+200 = 530kW.", "Total diversified maximum demand = 90+56+120+150 = 416kW.", "Effective diversity factor = 416/530 ≈ 78.5%.", "Design current (3-phase) = 416,000 / (√3 × 415 × 0.9) ≈ 643A."], result: "Maximum demand 416kW (78.5% of connected load), design current ≈643A, so an 800A main breaker is the next standard size." }}
           />
         </div>
@@ -130,7 +129,7 @@ export default function MaxDemandPage() {
             <PremiumSection
               title="Multi-board site & transformer"
               description="Aggregates several identical boards onto a common incomer or transformer with a further site-level diversity factor and future growth margin."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Number of boards" hint="identical" tip={"How many identical or independent distribution boards feed from the common upstream supply or transformer being sized \u2014 used to apply a further site-level diversity factor on top of each board's own maximum demand."} value={numBoards} onChange={setNumBoards} min={1} step={1} />
               <NumberField label="Site-level diversity" unit="%" tip={"Additional diversity factor applied when combining multiple sub-boards' maximum demands onto a common incomer or transformer \u2014 typically 80-90% for related boards in the same building."} value={siteDiversityPct} onChange={setSiteDiversityPct} min={1} max={100} />

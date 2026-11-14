@@ -255,6 +255,8 @@ export function CalcPageExtras({ href }: { href: string }) {
         {" · "}
         <Link href="/terms" className="text-accent-2 hover:underline">Terms &amp; disclaimer</Link>
         {" · "}
+        <Link href="/privacy" className="text-accent-2 hover:underline">Privacy</Link>
+        {" · "}
         <span title="Release that produced this page">{BUILD_LABEL}</span>
       </p>
     </section>

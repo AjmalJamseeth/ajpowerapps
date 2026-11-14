@@ -316,6 +316,10 @@ export default function Home() {
             Terms &amp; disclaimer
           </Link>
           {" · "}
+          <Link href="/privacy" className="text-accent-2 hover:underline">
+            Privacy
+          </Link>
+          {" · "}
           <span title="Release that produced this page">{BUILD_LABEL}</span>
         </div>
       </footer>

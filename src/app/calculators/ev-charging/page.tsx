@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_LAUNCH } from "@/lib/launchConfig";
 import { useMemo } from "react";
 import { useShareableInput } from "@/lib/shareState";
 import NavBar from "@/components/NavBar";
@@ -31,8 +30,8 @@ export default function EvChargingPage() {
   };
 
   // Multi charge point site design (with diversity/LMS) is an advanced
-  // feature — never computed on the free site.
-  const result = useMemo(() => calcEv(input, FREE_LAUNCH), [input]);
+  // feature — always enabled.
+  const result = useMemo(() => calcEv(input, true), [input]);
 
   return (
     <div className="flex flex-1 flex-col">
@@ -44,8 +43,7 @@ export default function EvChargingPage() {
         <p className="mt-2 max-w-2xl text-muted">
           IEC 61851-1 · IEC 60364-7-722 · IEC 62955 — charge point
           cable, breaker and RCD sizing for a single charge point, plus
-          multi-point site demand with load management diversity as an
-          advanced feature.
+          multi-point site demand with load management diversity.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -57,7 +55,7 @@ export default function EvChargingPage() {
           <InfoPanel
           purpose="Sizes the cable, breaker and RCD protection for a single EV charge point per IEC 61851-1/60364-7-722/62955, with guidance on earthing-arrangement compatibility and the correct RCD type \u2014 plus advanced multi-point site demand aggregation with Load Management System diversity."
           standards={["IEC 61851-1 (electric vehicle conductive charging system \u2014 charging modes)", "IEC 60364-7-722 (electrical installations \u2014 supplies for electric vehicles)", "IEC 62955 (residual direct current detecting devices, RDC-DD)"]}
-          capabilities={["Charging-mode guidance (Mode 1-4) with mode-specific notes and scope warnings.", "Cable sizing to a single charge point (ampacity + voltage drop) and recommended breaker from standard sizes.", "Earthing-arrangement guidance including the TN-C-S/PME PEN-conductor warning for the final circuit.", "RCD protection guidance (Type B vs. Type A/F + RDC-DD per IEC 62955).", "Advanced: multi charge point site design \u2014 raw vs. diversified design current (IEC 60364-7-722.311 diversity rules, with or without an LMS) and recommended feeder cable size."]}
+          capabilities={["Charging-mode guidance (Mode 1-4) with mode-specific notes and scope warnings.", "Cable sizing to a single charge point (ampacity + voltage drop) and recommended breaker from standard sizes.", "Earthing-arrangement guidance including the TN-C-S/PME PEN-conductor warning for the final circuit.", "RCD protection guidance (Type B vs. Type A/F + RDC-DD per IEC 62955).", "Also included: multi charge point site design \u2014 raw vs. diversified design current (IEC 60364-7-722.311 diversity rules, with or without an LMS) and recommended feeder cable size."]}
           example={{ problem: "A Mode 3, 32A, three-phase 400V charge point, copper conductors, XLPE90 insulation, installation method C, 25m route length.", steps: ["Design current = EVSE rated current directly = 32A (unlike most loads, no power/PF derivation needed).", "Size the cable to satisfy both method-C ampacity at 32A and the 5% voltage-drop limit over 25m.", "Select the standard breaker size that protects the chosen cable."], result: "4mm\u00b2 cable at 2.03% voltage drop (within the 5% limit) with a 32A breaker. The default 10-point multi-site scenario (no LMS, diversity = 1) sizes the feeder to 120mm\u00b2 at 1.06% voltage drop for 320A." }}
           />
         </div>
@@ -156,7 +154,7 @@ export default function EvChargingPage() {
             <PremiumSection
               title="Multi charge point site"
               description="Aggregates multiple charge points into a diversified site design current and recommends a feeder size, per IEC 60364-7-722.311's diversity rules."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Number of charge points" tip={"How many charge points share this supply/feeder \u2014 the starting point for the site-level demand calculation before any diversity is applied."} value={input.numPoints} onChange={(v) => update({ numPoints: v })} />
               <NumberField label="Current per point" hint="defaults to EVSE rating" unit="A" tip={"The rated current of each individual charge point on the site (defaults to the single charge point rating entered above, but can be overridden if the site has a different standard unit)."} value={input.perPointCurrentA} onChange={(v) => update({ perPointCurrentA: v })} />

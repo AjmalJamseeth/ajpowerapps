@@ -159,6 +159,10 @@ export default function VerificationPage() {
           <Link href="/terms" className="text-accent-2 hover:underline">
             Terms of use &amp; disclaimer →
           </Link>
+          <span className="mx-3 text-muted">·</span>
+          <Link href="/privacy" className="text-accent-2 hover:underline">
+            Privacy notice →
+          </Link>
         </p>
       </div>
     </div>

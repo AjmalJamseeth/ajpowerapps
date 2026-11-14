@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_LAUNCH } from "@/lib/launchConfig";
 import { useMemo } from "react";
 import { useShareableInput } from "@/lib/shareState";
 import NavBar from "@/components/NavBar";
@@ -17,8 +16,8 @@ export default function EnergyStoragePage() {
   const update = (patch: Partial<BessInput>) => setInput((prev) => ({ ...prev, ...patch }));
 
   // Multi-bank site aggregation & cycle-life estimate are advanced
-  // features — gated by FREE_LAUNCH (unlocked during the launch promo).
-  const result = useMemo(() => calcBess(input, FREE_LAUNCH), [input]);
+  // features — always enabled.
+  const result = useMemo(() => calcBess(input, true), [input]);
 
   const onChemistryChange = (chem: BessChemistry) => {
     const d = CHEM_DEFAULTS[chem];
@@ -36,7 +35,7 @@ export default function EnergyStoragePage() {
           IEEE 1547 / IEC 62933 / IEC 61427-2 aligned usable-energy, nameplate
           capacity and C-rate sizing, PCS voltage-window &amp; power checks,
           and AC cable sizing. Multi-bank site aggregation and cycle-life
-          estimate are advanced features.
+          estimate are included.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -48,9 +47,9 @@ export default function EnergyStoragePage() {
           <InfoPanel
           purpose="Sizes a battery energy storage system (BESS) from a backup power/duration requirement: usable energy, nameplate capacity (after DoD and round-trip-efficiency derating), maximum continuous power at the chosen C-rate, PCS DC voltage-window and AC power checks, and the AC interconnection cable."
           standards={["IEEE 1547 (interconnection)", "IEC 62933 (electrical energy storage systems)", "IEC 61427-2 (RTE measurement/reporting)", "IEC 60364-5-52 (AC cable sizing, reused)"]}
-          capabilities={["Converts a power+duration backup requirement into usable and nameplate battery energy, accounting for DoD and round-trip efficiency.", "Checks the bank's C-rate can actually deliver the required power.", "Checks the battery's voltage window against the PCS's DC input range.", "Sizes the PCS-to-load/grid AC cable using the same ampacity/voltage-drop engine as the Cable Sizing calculator.", "Advanced: multi-bank site aggregation and an approximate DoD-vs-cycle-life estimate."]}
-          example={{ problem: "Size a Li-ion BESS for a 100kW critical load with 2 hours of required backup, at 90% DoD and 92% round-trip efficiency, discharging at 0.5C.", steps: ["Usable energy = Load \u00d7 Duration = 100kW \u00d7 2h = 200 kWh.", "Nameplate capacity = Usable Energy / (DoD \u00d7 RTE) = 200 / (0.9 \u00d7 0.92) \u2248 241.546 kWh.", "Max power at 0.5C = 0.5 \u00d7 241.546 \u2248 120.773 kW, which exceeds the 100kW requirement \u2014 C-rate check passes.", "AC cable sized to the PCS's rated output \u2014 the default scenario resolves to 70mm\u00b2 at 0.52% voltage drop."], result: "241.546 kWh nameplate capacity, 120.773 kW max power, 70mm\u00b2 AC cable. With 2 identical banks, site energy aggregates to 483.092 kWh and the DoD-vs-cycle-life curve estimates \u22483750 cycles at 90% DoD (both advanced features)." }}
-          notes="Multi-bank site aggregation and the cycle-life estimate are advanced features. The cycle-life curve is an approximate Li-ion reference; use the manufacturer's cycle-life data for the chosen cells."
+          capabilities={["Converts a power+duration backup requirement into usable and nameplate battery energy, accounting for DoD and round-trip efficiency.", "Checks the bank's C-rate can actually deliver the required power.", "Checks the battery's voltage window against the PCS's DC input range.", "Sizes the PCS-to-load/grid AC cable using the same ampacity/voltage-drop engine as the Cable Sizing calculator.", "Also included: multi-bank site aggregation and an approximate DoD-vs-cycle-life estimate."]}
+          example={{ problem: "Size a Li-ion BESS for a 100kW critical load with 2 hours of required backup, at 90% DoD and 92% round-trip efficiency, discharging at 0.5C.", steps: ["Usable energy = Load \u00d7 Duration = 100kW \u00d7 2h = 200 kWh.", "Nameplate capacity = Usable Energy / (DoD \u00d7 RTE) = 200 / (0.9 \u00d7 0.92) \u2248 241.546 kWh.", "Max power at 0.5C = 0.5 \u00d7 241.546 \u2248 120.773 kW, which exceeds the 100kW requirement \u2014 C-rate check passes.", "AC cable sized to the PCS's rated output \u2014 the default scenario resolves to 70mm\u00b2 at 0.52% voltage drop."], result: "241.546 kWh nameplate capacity, 120.773 kW max power, 70mm\u00b2 AC cable. With 2 identical banks, site energy aggregates to 483.092 kWh and the DoD-vs-cycle-life curve estimates \u22483750 cycles at 90% DoD." }}
+          notes="Multi-bank site aggregation and the cycle-life estimate are included. The cycle-life curve is an approximate Li-ion reference; use the manufacturer's cycle-life data for the chosen cells."
           />
         </div>
 
@@ -118,7 +117,7 @@ export default function EnergyStoragePage() {
             <PremiumSection
               title="Multi-bank site aggregation"
               description="Aggregates nameplate energy/power across multiple identical banks and estimates cycle life from the DoD-vs-cycle-life curve."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Number of Banks" tip={"Total number of identical battery banks operating in parallel at the site \u2014 aggregates total site energy and power and estimates site-level cycle life."} value={input.numBanks} onChange={(v) => update({ numBanks: v })} min={1} step={1} />
             </PremiumSection>

@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_LAUNCH } from "@/lib/launchConfig";
 import { useMemo } from "react";
 import { useShareableInput } from "@/lib/shareState";
 import NavBar from "@/components/NavBar";
@@ -17,8 +16,8 @@ export default function PfcPage() {
   const update = (patch: Partial<PfcInput>) => setInput((prev) => ({ ...prev, ...patch }));
 
   // Harmonic resonance, detuning reactor and energy-savings sections are
-  // advanced features — never enabled on the free site.
-  const result = useMemo(() => calcPfc({ ...input, premiumEnabled: FREE_LAUNCH }), [input]);
+  // advanced features — always enabled.
+  const result = useMemo(() => calcPfc({ ...input, premiumEnabled: true }), [input]);
 
   return (
     <div className="flex flex-1 flex-col">
@@ -43,7 +42,7 @@ export default function PfcPage() {
           <InfoPanel
           purpose="Sizes a power-factor-correction capacitor bank from a load's real power and existing/target power factor, and (on the advanced) checks for harmonic resonance risk, sizes a detuning reactor, and estimates the resulting energy/demand-charge savings."
           standards={["IEC 60831 (shunt power capacitors)", "IEC 61000-4-7 (harmonic resonance guidance, referenced by the resonance check)"]}
-          capabilities={["Required reactive compensation Qc and capacitor bank capacitance from existing and target power factor.", "Before/after comparison table of kVA, current, and kVAr.", "Advanced: harmonic resonance check against system short-circuit level, detuning reactor sizing, and annual energy/cost savings."]}
+          capabilities={["Required reactive compensation Qc and capacitor bank capacitance from existing and target power factor.", "Before/after comparison table of kVA, current, and kVAr.", "Also included: harmonic resonance check against system short-circuit level, detuning reactor sizing, and annual energy/cost savings."]}
           example={{ problem: "A 500kW load at 0.75 power factor needs correcting to 0.95.", steps: ["Reactive power before: Q1 = P \u00d7 tan(acos(PF1)) = 500 \u00d7 tan(acos(0.75)).", "Reactive power after: Q2 = P \u00d7 tan(acos(PF2)) = 500 \u00d7 tan(acos(0.95)).", "Required compensation: Qc = Q1 \u2212 Q2."], result: "Qc = 276.6 kVAr." }}
           />
         </div>
@@ -91,7 +90,7 @@ export default function PfcPage() {
             <PremiumSection
               title="Harmonic resonance"
               description="Checks the LC resonance point formed by the capacitor bank against the system short-circuit level, per IEC 61000-4-7 guidance."
-              unlocked={FREE_LAUNCH}
+              
             >
               <div className="col-span-2">
                 <NumberField label="Short-circuit level Ssc" unit="MVA" tip={"The three-phase fault level at the point the bank connects \u2014 sets the system's source reactance, which together with the bank's reactive rating determines the parallel resonance frequency."} value={input.shortCircuitMva} onChange={(v) => update({ shortCircuitMva: v })} />
@@ -101,7 +100,7 @@ export default function PfcPage() {
             <PremiumSection
               title="Detuning reactor"
               description="Sizes a series reactor to shift the bank's resonance below the lowest significant harmonic, avoiding amplification."
-              unlocked={FREE_LAUNCH}
+              
             >
               <div className="col-span-2">
                 <SelectField<5.67 | 7 | 14>
@@ -121,7 +120,7 @@ export default function PfcPage() {
             <PremiumSection
               title="Energy savings"
               description="Converts the reduced I²R losses and kVA demand into annual energy and cost savings against your tariff."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Energy tariff" hint="per kWh" tip={"Your electricity cost per kWh, used to value the energy saved from reduced cable I\u00b2R losses once power factor is corrected."} value={input.tariffEnergy} onChange={(v) => update({ tariffEnergy: v })} />
               <NumberField label="Max demand tariff" hint="per kVA/month" tip={"Your utility's demand-charge rate, if billed per kVA of maximum demand \u2014 correcting power factor directly reduces this charge by shrinking billed kVA for the same kW."} value={input.tariffDemand} onChange={(v) => update({ tariffDemand: v })} />

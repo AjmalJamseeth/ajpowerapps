@@ -39,7 +39,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "Your data",
     p: [
-      "Calculations run in your browser. Inputs are not sent to a server, except where you choose to send feedback or use a feature that says otherwise. Some tools save your projects in your browser's local storage on your own device.",
+      "Calculations run in your browser. Inputs are not sent to a server, except where you choose to send feedback or use a feature that says otherwise. Some tools save your projects in your browser's local storage on your own device. The privacy notice explains this in more detail.",
     ],
   },
   {
@@ -69,6 +69,10 @@ export default function TermsPage() {
         ))}
         <p className="mt-10 text-muted">
           See also{" "}
+          <Link href="/privacy" className="text-accent-2 hover:underline">
+            Privacy notice
+          </Link>
+          ,{" "}
           <Link href="/verification" className="text-accent-2 hover:underline">
             Verification &amp; changes
           </Link>{" "}

@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_LAUNCH } from "@/lib/launchConfig";
 import { useMemo } from "react";
 import { useShareableInput } from "@/lib/shareState";
 import NavBar from "@/components/NavBar";
@@ -34,8 +33,8 @@ export default function BusbarRatingPage() {
   };
 
   // Short-time thermal withstand and electrodynamic force check are
-  // advanced features — never computed on the free site.
-  const result = useMemo(() => calcBusbar(input, FREE_LAUNCH), [input]);
+  // advanced features — always enabled.
+  const result = useMemo(() => calcBusbar(input, true), [input]);
 
   return (
     <div className="flex flex-1 flex-col">
@@ -51,7 +50,7 @@ export default function BusbarRatingPage() {
           60890 formal type-test verification where that&apos;s required —
           every coefficient is exposed so you can calibrate it to your
           enclosure. Short-time thermal withstand and electrodynamic force
-          check are advanced features.
+          check are included.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -63,7 +62,7 @@ export default function BusbarRatingPage() {
           <InfoPanel
           purpose="Checks a rectangular busbar's continuous current rating from first-principles heat balance (not a lookup table), plus advanced short-time thermal withstand and electrodynamic force checks for fault conditions \u2014 every thermal coefficient is exposed and editable so you can calibrate the model to your actual enclosure rather than trusting a black-box result."
           standards={["First-principles heat-balance calculation (transparent engineering approximation, not a substitute for IEC 60890 formal type-test verification where required)", "IEC 60364-5-54-style bare-conductor k-factor table (short-time thermal withstand, reused from Cable Sizing's CPC sizing)", "IEC 60865-1-style method (electrodynamic force check)"]}
-          capabilities={["Continuous ampacity, AC resistance (with skin/proximity correction), I\u00b2R loss, equilibrium temperature rise, and hot-spot temperature from first-principles heat balance.", "Pass/fail against your permissible temperature rise, plus the estimated maximum continuous current at that limit.", "Advanced: short-time thermal withstand (adiabatic) and electrodynamic force / support bending-stress check."]}
+          capabilities={["Continuous ampacity, AC resistance (with skin/proximity correction), I\u00b2R loss, equilibrium temperature rise, and hot-spot temperature from first-principles heat balance.", "Pass/fail against your permissible temperature rise, plus the estimated maximum continuous current at that limit.", "Also included: short-time thermal withstand (adiabatic) and electrodynamic force / support bending-stress check."]}
           example={{ problem: "This calculator's default scenario intentionally uses a severe demonstration configuration that fails both advanced checks \u2014 confirming those checks correctly flag an unsafe design rather than silently passing everything.", steps: ["Electrodynamic force: 100kA peak fault current at 150mm phase spacing \u2192 13,333 N/m force per unit length.", "Convert to bending moment across the support span \u2192 600 N\u00b7m moment.", "Convert to bending stress \u2192 360 MPa, compared against a 32.9 MPa allowable stress (yield/safety factor) \u2014 fails badly, as intended by the demo scenario.", "Short-time thermal withstand: 40kA fault for 1s on copper requires 251.6mm\u00b2 minimum cross-section."], result: "Both the electrodynamic force chain (100kA/150mm \u2192 13,333 N/m \u2192 600 N\u00b7m \u2192 360 MPa vs. 32.9 MPa) and the short-time thermal withstand (40kA/1s/Cu \u2192 251.6mm\u00b2)." }}
           />
         </div>
@@ -137,7 +136,7 @@ export default function BusbarRatingPage() {
             <PremiumSection
               title="Short-time thermal withstand"
               description="Reuses the same validated bare-conductor k-factor table already used for CPC sizing in Cable Sizing (IEC 60364-5-54) — a busbar is thermally just another bare conductor."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Fault current (rms)" unit="kA" tip={"RMS symmetrical fault current for the short-time thermal withstand check \u2014 confirms the busbar's cross-section absorbs the fault's heat energy (I\u00b2t) for its full clearing duration without exceeding its short-time withstand temperature."} value={input.ifKa} onChange={(v) => update({ ifKa: v })} />
               <NumberField label="Fault duration" unit="s" tip={"Fault clearing duration for the short-time thermal withstand check \u2014 fault current is many times the continuous rating but only flows briefly, so this is a separate, much more demanding check than the continuous rating."} value={input.tfS} onChange={(v) => update({ tfS: v })} positive />
@@ -146,7 +145,7 @@ export default function BusbarRatingPage() {
             <PremiumSection
               title="Electrodynamic force check"
               description="Simplified single-span method in the spirit of IEC 60865-1 — parallel-conductor force from the peak (asymmetrical) fault current, then a beam-bending stress check between supports."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Peak fault current Ip" unit="kA" tip={"Peak (asymmetrical) fault current for the electrodynamic force check \u2014 the huge instantaneous current between adjacent busbar phases during a fault creates a strong magnetic repulsion/attraction force."} value={input.ipKa} onChange={(v) => update({ ipKa: v })} />
               <NumberField label="Support span L" unit="mm" tip={"Distance between mechanical supports \u2014 the busbar between two adjacent supports is treated as a simple beam under a distributed magnetic load for the bending-stress calculation."} value={input.spanMm} onChange={(v) => update({ spanMm: v })} />

@@ -9,7 +9,7 @@
 //      approximate voltage-regulation formula).
 //  (3) Neutral Earthing Resistor/Transformer sizing — R = V(LN)/If per
 //      IEEE 142, including the "If should exceed system charging current
-//      Ic" design check. Advanced feature in the source app.
+//      Ic" design check. 
 
 // ---------- (1) Generator sizing ----------
 

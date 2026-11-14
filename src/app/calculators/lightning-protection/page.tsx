@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_LAUNCH } from "@/lib/launchConfig";
 import { useMemo } from "react";
 import { useShareableInput } from "@/lib/shareState";
 import NavBar from "@/components/NavBar";
@@ -16,8 +15,8 @@ export default function LightningProtectionPage() {
   const update = (patch: Partial<LightningInput>) => setInput((prev) => ({ ...prev, ...patch }));
 
   // Connected-line risk (RU/RV) and SPD/LEMP protection are advanced
-  // features — never computed on the free site.
-  const result = useMemo(() => calcLightning(input, FREE_LAUNCH), [input]);
+  // features — always enabled.
+  const result = useMemo(() => calcLightning(input, true), [input]);
 
   return (
     <div className="flex flex-1 flex-col">
@@ -30,7 +29,7 @@ export default function LightningProtectionPage() {
           IEC 62305-1/2 risk assessment and risk management measures —
           collection area, structure risk (R<sub>A</sub> + R<sub>B</sub>) and
           minimum LPS class. Connected-line risk (R<sub>U</sub>/R<sub>V</sub>)
-          and SPD/LEMP protection sizing are advanced features.
+          and SPD/LEMP protection sizing are included.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -42,9 +41,9 @@ export default function LightningProtectionPage() {
           <InfoPanel
           purpose="Performs an IEC 62305-2 lightning risk assessment and risk management measures evaluation for a structure: collection area and expected annual flash frequency, the structure's own risk components (touch/step voltage risk RA, physical damage risk RB), a pass/fail check against the standard's tolerable risk threshold, and \u2014 if risk is too high \u2014 the minimum LPS (Lightning Protection System) class needed to bring it into compliance, with the resulting rolling-sphere radius, mesh size and down-conductor spacing."
           standards={["IEC 62305-1 (general principles)", "IEC 62305-2 (risk management)", "IEC 62305-3 (physical damage & LPS design)"]}
-          capabilities={["Collection area and flash frequency from structure dimensions and ground flash density.", "Structure risk R1 = RA (touch/step voltage) + RB (physical damage), checked against the standard tolerable risk RT = 1\u00d710\u207b\u2075.", "Searches for the minimum LPS class (I-IV) that brings a failing structure into compliance, with rolling-sphere/mesh/down-conductor design values.", "Advanced: connected-line risk (RU/RV from power & telecom line data) added into R1, and SPD/LEMP protection coordination."]}
+          capabilities={["Collection area and flash frequency from structure dimensions and ground flash density.", "Structure risk R1 = RA (touch/step voltage) + RB (physical damage), checked against the standard tolerable risk RT = 1\u00d710\u207b\u2075.", "Searches for the minimum LPS class (I-IV) that brings a failing structure into compliance, with rolling-sphere/mesh/down-conductor design values.", "Also included: connected-line risk (RU/RV from power & telecom line data) added into R1, and SPD/LEMP protection coordination."]}
           example={{ problem: "This calculator's default scenario is modelled on the IEC 62305-2 Annex E 'country house' example.", steps: ["Compute collection area Ad from the structure's L, W, H and Cd.", "Compute expected flash frequency Nd = Ng \u00d7 Ad \u00d7 Cd \u00d7 10\u207b\u2076.", "Compute RA (touch/step voltage risk) and RB (physical damage risk) from the entered loss factors.", "Sum R1 = RA + RB (plus RU/RV connected-line risk on the advanced) and compare to the tolerable risk RT = 1\u00d710\u207b\u2075."], result: "R1 \u2248 2.5056\u00d710\u207b\u2075 with connected-line risk included, above the tolerable risk RT = 10\u207b\u2075, so protection measures are needed." }}
-          notes="The core computes structure-only risk (RA+RB); connected-line risk (RU/RV) and SPD/LEMP protection coordination are advanced features."
+          notes="The core computes structure-only risk (RA+RB); connected-line risk (RU/RV) and SPD/LEMP protection coordination are included."
           />
         </div>
 
@@ -97,7 +96,7 @@ export default function LightningProtectionPage() {
             <PremiumSection
               title="Connected line risk (RU / RV)"
               description="Adds power & telecom line risk components (Annex E line data, Table B.8 shield/withstand factors) to R1."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Power Line Length" unit="m" tip={"Length of the power line section between the structure and the first node/junction (m). Set to 0 if no power line is connected. If unknown, IEC 62305-2 recommends assuming 1,000m."} value={input.powerLineLengthM} onChange={(v) => update({ powerLineLengthM: v })} min={0} />
               <NumberField label="Telecom Line Length" unit="m" tip={"Length of the telecom/data line section between the structure and the first node (m). Set to 0 if no telecom line is connected. If unknown, assume 1,000m per the standard."} value={input.telecomLineLengthM} onChange={(v) => update({ telecomLineLengthM: v })} min={0} />

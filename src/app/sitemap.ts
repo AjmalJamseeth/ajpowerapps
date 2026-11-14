@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/verification`, lastModified: lm("/verification"), changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/validation`, lastModified: lm("/validation"), changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/terms`, lastModified: lm("/terms"), changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE_URL}/privacy`, lastModified: lm("/privacy"), changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const calculatorRoutes: MetadataRoute.Sitemap = CALCULATOR_GROUPS.flatMap((group) =>

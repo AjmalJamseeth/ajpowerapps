@@ -298,6 +298,13 @@ export function FeedbackButton({ calculatorName, buttonLabel, buttonClassName }:
                 </p>
               )}
 
+              {WEB3FORMS_KEY && (
+                <p className="text-xs text-muted">
+                  Send delivers your message through Web3Forms to the site owner&apos;s inbox.{" "}
+                  <a href="/privacy" className="text-accent-2 hover:underline">Privacy notice</a>
+                </p>
+              )}
+
               <div className="flex flex-wrap gap-2 pt-2">
                 {WEB3FORMS_KEY && (
                   <button

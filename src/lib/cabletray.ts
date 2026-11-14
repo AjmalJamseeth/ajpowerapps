@@ -1,7 +1,7 @@
 // Cable Tray Fill — NEC §392.22 (US) and the common 40–50% area-fill practice
 // (International; IEC 61537 is a tray product standard and sets no fill limit).
 // Ported and verified from the AJ Apps Suite's `CableTray` module. Entirely a
-// advanced feature in the source app — no core at all.
+// ported from the source app.
 
 export type TrayType = "ladder" | "ventilatedTrough" | "solid";
 export type TrayCategory = "powerMixed" | "controlSignal" | "singleConductor";

@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_LAUNCH } from "@/lib/launchConfig";
 import { useMemo, useState } from "react";
 import { useShareableInput } from "@/lib/shareState";
 import NavBar from "@/components/NavBar";
@@ -19,9 +18,8 @@ export default function CtSizingPage() {
   const [tapsText, setTapsText] = useState(DEFAULT_CT_INPUT.taps.join(", "));
 
   // Saturation, thermal/mechanical, metering class, multi-ratio taps and
-  // REF/differential matching are advanced features — never computed on
-  // the free site.
-  const result = useMemo(() => calcCt(input, FREE_LAUNCH), [input]);
+  // REF/differential matching are advanced features — always enabled.
+  const result = useMemo(() => calcCt(input, true), [input]);
 
   return (
     <div className="flex flex-1 flex-col">
@@ -35,7 +33,7 @@ export default function CtSizingPage() {
           accuracy-limit-factor (ALF) / knee-point voltage (Vk) check.
           Saturation and transient analysis, metering accuracy class,
           thermal &amp; mechanical withstand, multi-ratio taps and
-          REF/differential ratio matching are advanced features.
+          REF/differential ratio matching are included.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -47,7 +45,7 @@ export default function CtSizingPage() {
           <InfoPanel
           purpose="Sizes a protection current transformer (CT): ratio, itemized secondary burden, and the accuracy-limit-factor/knee-point-voltage check that confirms the CT won't saturate before delivering the accuracy a protection relay needs \u2014 plus advanced saturation/transient, metering-class, thermal/mechanical withstand, multi-ratio-tap and REF/differential ratio-matching checks."
           standards={["IEC 61869-2 (current transformers)"]}
-          capabilities={["CT ratio (Ip/Is), itemized secondary burden (relay/meter/instrument devices summed with lead resistance), and total burden Rb.", "Required Vk (from ALF, rated secondary current and total burden) vs. actual Vk, with a pass/fail verdict.", "Fault-current table (primary/secondary current at 0.2\u00d7-50\u00d7 rated primary current).", "Advanced: saturation & transient analysis, metering accuracy class limits, thermal & mechanical withstand, multi-ratio tap analysis, and REF/differential CT ratio matching."]}
+          capabilities={["CT ratio (Ip/Is), itemized secondary burden (relay/meter/instrument devices summed with lead resistance), and total burden Rb.", "Required Vk (from ALF, rated secondary current and total burden) vs. actual Vk, with a pass/fail verdict.", "Fault-current table (primary/secondary current at 0.2\u00d7-50\u00d7 rated primary current).", "Also included: saturation & transient analysis, metering accuracy class limits, thermal & mechanical withstand, multi-ratio tap analysis, and REF/differential CT ratio matching."]}
           example={{ problem: "A 400/1A CT feeds a 2.5VA relay over a 20m run of 2.5mm\u00b2 lead wire, with a go-and-return loop, and needs ALF 20.", steps: ["Lead resistance from cable length, cross-section and return factor.", "External burden Rb = relay burden resistance + lead resistance = 2.78\u03a9.", "Required secondary EMF E_ALF = ALF \u00d7 Is \u00d7 (Rct + Rb) = 20 \u00d7 1 \u00d7 (2.50 + 2.78). For a Class PX CT, compare it with the knee-point voltage Vk."], result: "Rb = 2.78\u03a9, required secondary EMF = 105.6V at ALF = 20." }}
           />
         </div>
@@ -98,7 +96,7 @@ export default function CtSizingPage() {
             <PremiumSection
               title="Saturation & transient analysis"
               description="Checks whether the CT saturates before the relay's fault-clearing time, using the X/R-derived time constant and transient dimensioning factor Ktd."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Fault current If" unit="kA" tip={"The maximum fault current (primary side) this CT could see for a fault the scheme must clear correctly. Used for the transient saturation check, which includes the fault's DC-offset content."} value={input.ifKa} onChange={(v) => update({ ifKa: v })} />
               <NumberField label="System X/R ratio" tip={"Ratio of reactance to resistance of the fault path at this point. A higher X/R means the fault current's DC offset decays more slowly, demanding more from the CT core during the first cycles."} value={input.xr} onChange={(v) => update({ xr: v })} />
@@ -108,7 +106,7 @@ export default function CtSizingPage() {
             <PremiumSection
               title="Metering accuracy class"
               description="Shows the IEC 61869-2 ratio-error and phase-displacement limits for the selected metering class across the 5–120% current range."
-              unlocked={FREE_LAUNCH}
+              
             >
               <SelectField<"" | "0.1" | "0.2" | "0.5" | "1" | "3" | "5">
                 label="Metering class"
@@ -129,7 +127,7 @@ export default function CtSizingPage() {
             <PremiumSection
               title="Thermal & mechanical withstand"
               description="Adiabatic-scales the rated short-time thermal current to the actual fault duration, and checks the peak asymmetrical current against the rated dynamic withstand."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Rated short-time thermal current Ith" unit="kA" tip={"Rated short-time thermal current \u2014 the RMS symmetrical current the CT can withstand for its rated time (typically 1s) without thermal damage."} value={input.ith} onChange={(v) => update({ ith: v })} />
               <NumberField label="Rated time for Ith" unit="s" tip={"The rated duration for the short-time thermal current above \u2014 usually 1 second on the nameplate; the actual fault duration is adiabatically scaled against this."} value={input.ithT} onChange={(v) => update({ ithT: v })} positive />
@@ -139,7 +137,7 @@ export default function CtSizingPage() {
             <PremiumSection
               title="Multi-ratio tap selection"
               description="Evaluates every available tap against the required ALF, using Vk scaled proportionally to the tap ratio, and recommends the highest tap that still meets the requirement."
-              unlocked={FREE_LAUNCH}
+              
             >
               <div className="col-span-2">
                 <TextField label="Available tap primary currents" value={tapsText} onChange={setTapsText} placeholder="e.g. 400, 300, 200" />
@@ -149,7 +147,7 @@ export default function CtSizingPage() {
             <PremiumSection
               title="REF / differential ratio matching"
               description="Every CT in a REF or differential scheme must share the same ratio — a mismatch produces spill current under normal load or an external through-fault, which can cause a false trip."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Check current" hint="A primary" unit="A" tip={"The primary current level at which to evaluate ratio-matching spill current between CTs in a REF or differential scheme \u2014 commonly checked at both normal load current and a through-fault level."} value={input.matchCheckI} onChange={(v) => update({ matchCheckI: v })} />
             </PremiumSection>

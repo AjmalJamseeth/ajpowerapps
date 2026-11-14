@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_LAUNCH } from "@/lib/launchConfig";
 import { useMemo } from "react";
 import { useShareableInput } from "@/lib/shareState";
 import NavBar from "@/components/NavBar";
@@ -19,8 +18,8 @@ export default function BatterySizingPage() {
   const update = (patch: Partial<BatteryInput>) => setInput((prev) => ({ ...prev, ...patch }));
 
   // Random loads, cell/voltage window and charger sizing are advanced
-  // features — never computed on the free site.
-  const result = useMemo(() => calcBattery(input, FREE_LAUNCH), [input]);
+  // features — always enabled.
+  const result = useMemo(() => calcBattery(input, true), [input]);
 
   return (
     <div className="flex flex-1 flex-col">
@@ -35,7 +34,7 @@ export default function BatterySizingPage() {
           capacity-rating (Kt) table — IEEE 485 defines the calculation
           method, not the table itself. Random/intermittent loads, cell
           count &amp; voltage window checks, and charger sizing (IEEE
-          946-style) are advanced features.
+          946-style) are included.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -47,7 +46,7 @@ export default function BatterySizingPage() {
           <InfoPanel
           purpose="Sizes a stationary lead-acid battery (vented or VRLA) for a DC system \u2014 substation control power, UPS, switchgear tripping supply \u2014 using IEEE 485's changing-load duty-cycle section method, which correctly identifies which period of a multi-stage discharge actually governs the required battery size (not simply the highest current or the longest duration alone)."
           standards={["IEEE 485 (recommended practice for sizing lead-acid batteries for stationary applications)", "IEEE 1188 (aging factor guidance)", "IEEE 946 (charger sizing, referenced for the advanced charger calculation)"]}
-          capabilities={["Duty-cycle section-by-section required capacity, using the IEEE 485 section method (each load step weighted by its own Kt, not just the worst single period in isolation).", "Your own manufacturer's Kt (capacity-rating factor) table \u2014 IEEE 485 defines the calculation method, not the table itself, since Kt is product/chemistry-specific.", "Temperature, aging and design-margin correction factors producing the final required rated capacity.", "Advanced: random/intermittent loads added on top of the governing section, cell count & voltage window check, and charger sizing."]}
+          capabilities={["Duty-cycle section-by-section required capacity, using the IEEE 485 section method (each load step weighted by its own Kt, not just the worst single period in isolation).", "Your own manufacturer's Kt (capacity-rating factor) table \u2014 IEEE 485 defines the calculation method, not the table itself, since Kt is product/chemistry-specific.", "Temperature, aging and design-margin correction factors producing the final required rated capacity.", "Also included: random/intermittent loads added on top of the governing section, cell count & voltage window check, and charger sizing."]}
           example={{ problem: "This calculator's default scenario reproduces an illustrative 4-period duty cycle end to end, using the IEEE 485 section method.", steps: ["For each period, compute the net current (background load \u00b1 switching events).", "Apply the section method: F\u209b = \u03a3 (I\u209a - I(p-1)) \u00d7 Kt(T\u209b - T(p-1)), weighting each load step by the Kt for the time from the start of that step to the end of the section.", "Identify the governing (worst-case) section \u2014 the one demanding the largest required capacity, not necessarily the highest-current or longest one.", "Apply temperature, aging and design-margin correction factors to the governing section's capacity."], result: "Governing section 4 requires 110.00 Ah; after \u00d71.00 temperature \u00d7 1.25 aging \u00d7 1.10 margin, final corrected capacity = 151.25 Ah." }}
           />
         </div>
@@ -87,7 +86,7 @@ export default function BatterySizingPage() {
             <PremiumSection
               title="Cell count & voltage window"
               description="Checks the string voltage at equalize and end-of-discharge against your equipment's allowable DC voltage window."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="System DC voltage" unit="V" tip={"The nominal DC bus voltage the battery string is designed to deliver \u2014 sets the starting point for working out how many cells are needed in series."} value={input.sysV} onChange={(v) => update({ sysV: v })} />
               <NumberField label="Nominal voltage / cell" unit="V" tip={"The cell's nominal (float/normal-operation) voltage, from the manufacturer's data \u2014 combined with system DC voltage, this sets the nominal number of cells in the string."} value={input.vNomCell} onChange={(v) => update({ vNomCell: v })} />
@@ -100,7 +99,7 @@ export default function BatterySizingPage() {
             <PremiumSection
               title="Charger sizing"
               description="A practical charger-sizing method (IEEE 946 territory) — explicitly outside IEEE 485's own scope, so treat it as a starting point, not a standard's worked procedure."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Continuous steady-state DC load" unit="A" tip={"The normal, continuously-connected DC load the charger must supply directly (protection relays, control power) at the same time as it recharges the battery \u2014 separate from the duty-cycle discharge loads above."} value={input.chgLoad} onChange={(v) => update({ chgLoad: v })} />
               <NumberField label="Target recharge time" unit="hr" tip={"How quickly you want the charger to restore the battery to full charge after a discharge event \u2014 a shorter target time requires a larger (higher current) charger for the same discharged capacity."} value={input.chgTime} onChange={(v) => update({ chgTime: v })} />

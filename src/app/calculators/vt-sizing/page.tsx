@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_LAUNCH } from "@/lib/launchConfig";
 import { useMemo } from "react";
 import { useShareableInput } from "@/lib/shareState";
 import NavBar from "@/components/NavBar";
@@ -24,8 +23,8 @@ export default function VtSizingPage() {
   const update = (patch: Partial<VtInput>) => setInput((prev) => ({ ...prev, ...patch }));
 
   // Protection class limits, rated thermal limiting output and open-delta
-  // residual voltage are advanced features — never computed on the free site.
-  const result = useMemo(() => calcVt(input, FREE_LAUNCH), [input]);
+  // residual voltage are advanced features — always enabled.
+  const result = useMemo(() => calcVt(input, true), [input]);
 
   return (
     <div className="flex flex-1 flex-col">
@@ -38,8 +37,7 @@ export default function VtSizingPage() {
           IEC 61869-3 voltage transformer ratio, rated voltage factor by
           system earthing, itemized burden against standard rated outputs,
           and secondary lead voltage drop. Protection accuracy classes,
-          rated thermal limiting output and open-delta residual voltage
-          are advanced features.
+          rated thermal limiting output and open-delta residual voltage are included.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -51,7 +49,7 @@ export default function VtSizingPage() {
           <InfoPanel
           purpose="Sizes a voltage transformer (VT): rated voltage factor by system earthing, turns ratio, and itemized secondary burden checked against standard rated outputs and the accuracy-guarantee range \u2014 plus advanced protection accuracy class limits, thermal limiting output, and open-delta residual voltage estimation."
           standards={["IEC 61869-3 (inductive voltage transformers)"]}
-          capabilities={["Rated voltage factor (Vf) selection by connection type and network earthing system.", "Turns ratio and rated primary/secondary voltage.", "Itemized secondary burden checked against standard rated VA sizes (10-500VA) and the 25-100%-of-rated-output accuracy-guarantee range.", "Secondary lead voltage drop to a remote instrument or relay panel.", "Advanced: protection accuracy class (3P/6P) limits, rated thermal limiting output check, and open-delta residual voltage estimate."]}
+          capabilities={["Rated voltage factor (Vf) selection by connection type and network earthing system.", "Turns ratio and rated primary/secondary voltage.", "Itemized secondary burden checked against standard rated VA sizes (10-500VA) and the 25-100%-of-rated-output accuracy-guarantee range.", "Secondary lead voltage drop to a remote instrument or relay panel.", "Also included: protection accuracy class (3P/6P) limits, rated thermal limiting output check, and open-delta residual voltage estimate."]}
           example={{ problem: "An 11kV system, phase-to-earth VT, 110V rated secondary, connected to an 8VA burden.", steps: ["Rated primary voltage Up = 11kV / \u221a3 = 6.351kV.", "Rated secondary voltage Us = 110V / \u221a3 = 63.51V (phase-to-earth convention).", "Turns ratio = Up / Us = 100.0 (independent of the \u221a3 division, since it cancels between line-to-line and phase-to-earth VTs on the same system).", "8VA connected burden rounds up to the nearest standard 10VA rated output \u2192 80% loaded, within the 25-100% accuracy-guaranteed range."], result: "Up = 6.351kV, Us = 63.51V, ratio = 100.0, 10VA recommended standard size at 80% loading." }}
           notes="Two simplifications: the secondary lead voltage-drop calculation ignores burden power factor, and the open-delta residual voltage figure (3\u00d7 the residual-winding voltage, taken as Us/\u221a3 per winding on effectively earthed systems and Us/3 on non-effectively earthed systems) is a theoretical estimate \u2014 actual broken-delta winding ratios are manufacturer-specific."
           />
@@ -138,7 +136,7 @@ export default function VtSizingPage() {
             <PremiumSection
               title="Protection accuracy class (3P / 6P)"
               description="Shows the IEC 61869-3 voltage-error and phase-displacement limits for protection VTs, evaluated at 5% of rated voltage and at rated voltage × Vf."
-              unlocked={FREE_LAUNCH}
+              
             >
               <SelectField<"" | "3P" | "6P">
                 label="Protection class"
@@ -156,7 +154,7 @@ export default function VtSizingPage() {
             <PremiumSection
               title="Rated thermal limiting output"
               description="Checks the connected burden against the VT's rated thermal limiting output — the maximum it can carry continuously without overheating, which is typically higher than the rated accuracy VA."
-              unlocked={FREE_LAUNCH}
+              
             >
               <NumberField label="Rated thermal limiting output" unit="VA" tip={"The maximum burden the VT can carry continuously without overheating \u2014 typically higher than its rated accuracy VA, since accuracy degrades before thermal damage occurs."} value={input.thermalLimitVa} onChange={(v) => update({ thermalLimitVa: v })} />
             </PremiumSection>
@@ -164,7 +162,7 @@ export default function VtSizingPage() {
             <PremiumSection
               title="Open-delta (broken-delta) residual voltage"
               description="Estimates the theoretical residual voltage available for earth-fault detection from a broken-delta secondary winding under a full single-phase-to-earth fault."
-              unlocked={FREE_LAUNCH}
+              
             >
               <div className="col-span-2">
                 <CheckboxField label="Enable open-delta residual voltage winding" tip={"A broken-delta (open-delta) tertiary winding sums the three phase-to-earth secondary voltages, which cancel to near-zero in normal balanced operation but produce a large residual voltage during an earth fault \u2014 used for sensitive earth-fault detection."} checked={input.openDeltaEnabled} onChange={(v) => update({ openDeltaEnabled: v })} />

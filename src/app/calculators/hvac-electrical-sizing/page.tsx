@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_LAUNCH } from "@/lib/launchConfig";
 import { useMemo } from "react";
 import { useShareableInput } from "@/lib/shareState";
 import NavBar from "@/components/NavBar";
@@ -20,8 +19,8 @@ export default function HvacElectricalSizingPage() {
 
   const nec = input.standard === "nec";
   // Multi-motor combination-load and VFD-fed motor sizing are advanced
-  // features — never computed on the free site.
-  const result = useMemo(() => calcHvac(input, FREE_LAUNCH), [input]);
+  // features — always enabled.
+  const result = useMemo(() => calcHvac(input, true), [input]);
 
   return (
     <div className="flex flex-1 flex-col">
@@ -31,8 +30,7 @@ export default function HvacElectricalSizingPage() {
         <p className="mt-2 max-w-2xl text-muted">
           Motor-compressor branch-circuit sizing (NEC Article 440) or general
           method (IEC 60364-5-52) for a single motor-compressor, with
-          multi-motor combination-load equipment and VFD-fed motors as
-          advanced features.
+          multi-motor combination-load equipment and VFD-fed motors.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -44,7 +42,7 @@ export default function HvacElectricalSizingPage() {
           <InfoPanel
           purpose="Sizes the branch-circuit conductors, overcurrent protection and disconnect for HVAC motor-compressor equipment \u2014 the NEC Article 440 hermetic-compressor-specific method (which differs from a standard motor's NEC Article 430 sizing) or the IEC general method \u2014 with advanced support for multi-motor combination equipment and VFD-fed motors."
           standards={["NEC Article 440 (air-conditioning and refrigerating equipment)", "IEC 60364-5-52 / IEC 60947-4-1 general method"]}
-          capabilities={["Single motor-compressor Minimum Circuit Ampacity (MCA), Maximum Overcurrent Protection (MOCP) and disconnect sizing from RLA (and optional LRA).", "IEC general-method design current from a configurable margin factor.", "Advanced: multi-motor combination-load equipment sizing (largest-motor-at-125% + sum-of-others method).", "Advanced: VFD-fed motor input-side and output-side minimum circuit ampacity, sized separately."]}
+          capabilities={["Single motor-compressor Minimum Circuit Ampacity (MCA), Maximum Overcurrent Protection (MOCP) and disconnect sizing from RLA (and optional LRA).", "IEC general-method design current from a configurable margin factor.", "Also included: multi-motor combination-load equipment sizing (largest-motor-at-125% + sum-of-others method).", "Also included: VFD-fed motor input-side and output-side minimum circuit ampacity, sized separately."]}
           example={{ problem: "A hermetic compressor has a nameplate RLA of 18A (no LRA given). Size its NEC Article 440 branch circuit.", steps: ["Minimum Circuit Ampacity (MCA) = 125% \u00d7 RLA = 1.25 \u00d7 18 = 22.5A.", "Maximum Overcurrent Protection (MOCP), per NEC 440.22(A): 175% \u00d7 RLA = 31.5A is a maximum, so it rounds down to 30A; if 30A will not start the compressor it may be increased up to 225% \u00d7 RLA = 40.5A, i.e. 40A.", "Disconnect minimum ampacity = 115% \u00d7 RLA = 20.7A."], result: "MCA 22.5A, MOCP 30A (up to 40A if needed to start), disconnect 20.7A minimum." }}
           />
         </div>
@@ -67,7 +65,7 @@ export default function HvacElectricalSizingPage() {
               )}
             </Section>
 
-            <PremiumSection title="Multi-motor combination-load equipment" description="Sizes MCA/MOCP for combination equipment nameplates (largest motor at 125%/branch OCPD + sum of others)." unlocked={FREE_LAUNCH}>
+            <PremiumSection title="Multi-motor combination-load equipment" description="Sizes MCA/MOCP for combination equipment nameplates (largest motor at 125%/branch OCPD + sum of others)." >
               <div className="col-span-2 space-y-2">
                 {input.comboRows.map((row, i) => (
                   <div key={i} className="grid grid-cols-[1.4fr_1fr_auto] items-end gap-2">
@@ -83,7 +81,7 @@ export default function HvacElectricalSizingPage() {
               </div>
             </PremiumSection>
 
-            <PremiumSection title="VFD-fed motor" description="Sizes input-side (supply→VFD) and output-side (VFD→motor) minimum circuit ampacity separately." unlocked={FREE_LAUNCH}>
+            <PremiumSection title="VFD-fed motor" description="Sizes input-side (supply→VFD) and output-side (VFD→motor) minimum circuit ampacity separately." >
               <NumberField label="VFD Rated Input Current" unit="A" tip={"The VFD's own rated input current (from its nameplate) \u2014 used to size the supply-to-VFD conductors, independently of the motor's own current on the output side."} value={input.vfdInputA} onChange={(v) => update({ vfdInputA: v })} min={0} />
               <NumberField label="Motor Rated-Load Current, RLA/FLA" unit="A" tip={"The driven motor's own nameplate RLA/FLA \u2014 used to size the output (VFD-to-motor) conductors, independently of the VFD input current above."} value={input.vfdMotorRlaA} onChange={(v) => update({ vfdMotorRlaA: v })} min={0} />
             </PremiumSection>

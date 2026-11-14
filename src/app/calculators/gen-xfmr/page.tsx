@@ -1,6 +1,5 @@
 "use client";
 
-import { FREE_LAUNCH } from "@/lib/launchConfig";
 import { useMemo, useState } from "react";
 import NavBar from "@/components/NavBar";
 import { NumberField, SelectField, Section } from "@/components/fields";
@@ -37,8 +36,8 @@ export default function GenXfmrPage() {
 
   const [ngrInput, setNgrInput] = useState<NgrInput>(DEFAULT_NGR_INPUT);
   const updateNgr = (patch: Partial<NgrInput>) => setNgrInput((prev) => ({ ...prev, ...patch }));
-  // NGR/NET sizing is an advanced feature — never computed on the free site.
-  const ngrResult = useMemo(() => calcNgr(ngrInput, FREE_LAUNCH), [ngrInput]);
+  // NGR/NET sizing is an advanced feature — always enabled.
+  const ngrResult = useMemo(() => calcNgr(ngrInput, true), [ngrInput]);
 
   const tabs: { id: Tab; label: string; pro?: boolean }[] = [
     { id: "gen", label: "⚙ Generator Sizing" },
@@ -70,11 +69,6 @@ export default function GenXfmrPage() {
               }`}
             >
               {t.label}
-              {t.pro && (
-                <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-accent">
-                  Advanced
-                </span>
-              )}
             </button>
           ))}
         </div>
@@ -168,7 +162,7 @@ export default function GenXfmrPage() {
               <PremiumSection
                 title="System & desired fault current"
                 description="R = VLN / Ifault per IEEE 142. Good practice: ≤10A is typically High-Resistance Grounding (HRG); above that, Low-Resistance Grounding (LRG)."
-                unlocked={FREE_LAUNCH}
+                
               >
                 <NumberField label="System line-line voltage" unit="kV" tip={"Nominal system line-to-line voltage \u2014 the resistor is sized from the resulting phase (line-to-neutral) voltage, R = V_LN / I_fault per IEEE 142."} value={ngrInput.sysVllKv} onChange={(v) => updateNgr({ sysVllKv: v })} />
                 <NumberField label="Desired ground fault current If" unit="A" tip={"The single-line-to-ground fault current you want the neutral earthing resistor to limit the system to. \u226410A is typically High-Resistance Grounding (HRG, allows continued operation on a first fault); above that is Low-Resistance Grounding (LRG, sized to trip quickly)."} value={ngrInput.desiredIfA} onChange={(v) => updateNgr({ desiredIfA: v })} />
@@ -178,7 +172,7 @@ export default function GenXfmrPage() {
               <PremiumSection
                 title="Neutral earthing transformer (optional)"
                 description="Only needed if the source has no natural neutral point, so a zigzag/star NET is used to create one, with the resistor typically on the NET's lower-voltage secondary."
-                unlocked={FREE_LAUNCH}
+                
               >
                 <NumberField label="NET turns ratio (primary:secondary)" hint="blank for direct-connected resistor" tip={"If the source has no natural neutral point, a zigzag/star Neutral Earthing Transformer (NET) creates one \u2014 the resistor typically sits on the NET's lower-voltage secondary, so this turns ratio converts between the resistor's actual value and the equivalent system-referred value."} value={ngrInput.netRatio} onChange={(v) => updateNgr({ netRatio: v })} />
               </PremiumSection>
