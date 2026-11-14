@@ -35,10 +35,10 @@ export const MOTORS_EXAMPLES: WorkedExample[] = [
         result: "42.5 A minimum conductor ampacity",
       },
       {
-        title: "Size the disconnect and overload protection",
-        equation: "disconnect = 115% x FLC          overload = 115% x FLC (no high-temp/high-SF marking assumed)",
-        substitution: "1.15 x 34",
-        result: "Disconnect and overload both = 39.1 A",
+        title: "Size the disconnect (table FLC) and the overload (nameplate FLA)",
+        equation: "disconnect = 115% x table FLC (NEC 430.110)          overload = 115% x nameplate FLA (NEC 430.32(A)(1), no high-temp/high-SF marking assumed)",
+        substitution: "disconnect 1.15 x 34;  overload 1.15 x 32 A nameplate",
+        result: "Disconnect = 39.1 A; overload set at 36.8 A — overloads are always set from the nameplate, never the table",
       },
       {
         title: "Size the branch-circuit OCPD (time-delay fuse, 'other' motor category)",
@@ -64,7 +64,7 @@ export const MOTORS_EXAMPLES: WorkedExample[] = [
       { check: "Branch-circuit OCPD", requirement: "n/a (this is the sizing result)", actual: "60 A time-delay fuse", pass: true },
       { check: "DOL starting voltage dip", requirement: "≤ 15%", actual: "2.79%", pass: true },
     ],
-    finalAnswer: "This 25 HP motor needs a 42.5 A-rated conductor, a 60 A time-delay fuse, and 39.1 A disconnect/overload ratings — and its direct-on-line start produces only a 2.79% voltage dip against this site's strong 5000 kVA short-circuit capacity, so no reduced-voltage starting method is needed here.",
+    finalAnswer: "This 25 HP motor needs a 42.5 A-rated conductor, a 60 A time-delay fuse, a 39.1 A disconnect rating and a 36.8 A overload setting (from the 32 A nameplate current) — and its direct-on-line start produces only a 2.79% voltage dip against this site's strong 5000 kVA short-circuit capacity, so no reduced-voltage starting method is needed here.",
     keyInsight: "Every downstream protection figure in this calculation traces back to the single NEC table FLC value (34 A), not the motor's actual nameplate current — this is a deliberate feature of NEC Article 430, not an approximation, since it keeps branch-circuit sizing consistent and predictable across motors of the same horsepower/voltage/phase rating regardless of small manufacturer-to-manufacturer nameplate variation.",
     faqs: [
       {

@@ -102,7 +102,7 @@ export default function CtSizingPage() {
             >
               <NumberField label="Fault current If" unit="kA" tip={"The maximum fault current (primary side) this CT could see for a fault the scheme must clear correctly. Used for the transient saturation check, which includes the fault's DC-offset content."} value={input.ifKa} onChange={(v) => update({ ifKa: v })} />
               <NumberField label="System X/R ratio" tip={"Ratio of reactance to resistance of the fault path at this point. A higher X/R means the fault current's DC offset decays more slowly, demanding more from the CT core during the first cycles."} value={input.xr} onChange={(v) => update({ xr: v })} />
-              <NumberField label="Fault clearance time tf" unit="s" tip={"How long the fault current actually flows before protection clears it \u2014 used to check whether the CT saturates before the relay would have already tripped anyway."} value={input.tf} onChange={(v) => update({ tf: v })} />
+              <NumberField label="Fault clearance time tf" unit="s" tip={"How long the fault current actually flows before protection clears it \u2014 used to check whether the CT saturates before the relay would have already tripped anyway."} value={input.tf} onChange={(v) => update({ tf: v })} positive />
             </PremiumSection>
 
             <PremiumSection
@@ -132,7 +132,7 @@ export default function CtSizingPage() {
               unlocked={FREE_LAUNCH}
             >
               <NumberField label="Rated short-time thermal current Ith" unit="kA" tip={"Rated short-time thermal current \u2014 the RMS symmetrical current the CT can withstand for its rated time (typically 1s) without thermal damage."} value={input.ith} onChange={(v) => update({ ith: v })} />
-              <NumberField label="Rated time for Ith" unit="s" tip={"The rated duration for the short-time thermal current above \u2014 usually 1 second on the nameplate; the actual fault duration is adiabatically scaled against this."} value={input.ithT} onChange={(v) => update({ ithT: v })} />
+              <NumberField label="Rated time for Ith" unit="s" tip={"The rated duration for the short-time thermal current above \u2014 usually 1 second on the nameplate; the actual fault duration is adiabatically scaled against this."} value={input.ithT} onChange={(v) => update({ ithT: v })} positive />
               <NumberField label="Rated dynamic withstand Idyn" hint="0 = 2.5×Ith" unit="kA" tip={"Rated dynamic (peak) withstand current \u2014 the mechanical force limit under asymmetrical fault current. Leave 0 to use the common approximation Idyn = 2.5\u00d7Ith."} value={input.idyn} onChange={(v) => update({ idyn: v })} />
             </PremiumSection>
 

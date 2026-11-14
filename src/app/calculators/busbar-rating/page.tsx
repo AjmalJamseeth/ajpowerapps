@@ -140,7 +140,7 @@ export default function BusbarRatingPage() {
               unlocked={FREE_LAUNCH}
             >
               <NumberField label="Fault current (rms)" unit="kA" tip={"RMS symmetrical fault current for the short-time thermal withstand check \u2014 confirms the busbar's cross-section absorbs the fault's heat energy (I\u00b2t) for its full clearing duration without exceeding its short-time withstand temperature."} value={input.ifKa} onChange={(v) => update({ ifKa: v })} />
-              <NumberField label="Fault duration" unit="s" tip={"Fault clearing duration for the short-time thermal withstand check \u2014 fault current is many times the continuous rating but only flows briefly, so this is a separate, much more demanding check than the continuous rating."} value={input.tfS} onChange={(v) => update({ tfS: v })} />
+              <NumberField label="Fault duration" unit="s" tip={"Fault clearing duration for the short-time thermal withstand check \u2014 fault current is many times the continuous rating but only flows briefly, so this is a separate, much more demanding check than the continuous rating."} value={input.tfS} onChange={(v) => update({ tfS: v })} positive />
             </PremiumSection>
 
             <PremiumSection

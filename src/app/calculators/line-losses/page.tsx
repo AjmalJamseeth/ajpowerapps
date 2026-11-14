@@ -66,8 +66,8 @@ export default function LineLossesPage() {
 
             <Section title="Line & cost">
               <NumberField label="Line resistance" unit="Ω" tip="Total per-phase resistance of the line/feeder being evaluated." value={input.lineResistanceOhm} onChange={(v) => update({ lineResistanceOhm: v })} min={0} step={0.01} />
-              <NumberField label="System voltage (line-line)" unit="kV" value={input.systemVoltageKv} onChange={(v) => update({ systemVoltageKv: v })} min={0} step={0.1} />
-              <NumberField label="Power factor" hint="0-1" value={input.powerFactor} onChange={(v) => update({ powerFactor: v })} min={0} max={1} step={0.01} />
+              <NumberField label="System voltage (line-line)" unit="kV" value={input.systemVoltageKv} onChange={(v) => update({ systemVoltageKv: v })} min={0} step={0.1} positive />
+              <NumberField label="Power factor" hint="0-1" value={input.powerFactor} onChange={(v) => update({ powerFactor: v })} min={0} max={1} step={0.01} positive />
               <NumberField label="Cost" unit="/kWh" value={input.costPerKwh} onChange={(v) => update({ costPerKwh: v })} min={0} step={0.01} />
             </Section>
           </div>

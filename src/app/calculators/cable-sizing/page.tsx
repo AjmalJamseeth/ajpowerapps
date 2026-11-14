@@ -80,7 +80,7 @@ export default function CableSizingPage() {
                   { value: "dc", label: "DC (2-wire)" },
                 ]}
               />
-              <NumberField label="Nominal voltage" hint="V, line-line for 3ph" unit="V" tip={"The system's nominal supply voltage. For 3-phase, enter the LINE-TO-LINE voltage (e.g. 400V or 415V), not phase voltage."} value={input.volt} onChange={(v) => update({ volt: v })} min={1} />
+              <NumberField label="Nominal voltage" hint="V, line-line for 3ph" unit="V" tip={"The system's nominal supply voltage. For 3-phase, enter the LINE-TO-LINE voltage (e.g. 400V or 415V), not phase voltage."} value={input.volt} onChange={(v) => update({ volt: v })} min={1} positive />
               <SelectField<LoadMethod>
                 label="Load method"
                 tip={"How you're specifying the load \u2014 by power (kW + PF), letting the app compute design current Ib, or directly by design current if you already have it."} value={input.loadMethod}
@@ -94,7 +94,7 @@ export default function CableSizingPage() {
               {input.loadMethod === "kw" ? (
                 <>
                   <NumberField label="Load" unit="kW" tip={"The real power the circuit needs to deliver, used with Power Factor to compute design current Ib. Use the connected/demand load, not the installed nameplate total, unless deliberately sizing for worst case."} value={input.kw} onChange={(v) => update({ kw: v })} min={0.01} />
-                  <NumberField label="Power factor" tip={"cos \u03c6 of the load \u2014 how much of the apparent power (kVA) is actually real power (kW). A lower PF means more current for the same kW, directly increasing design current and the required cable size."} value={input.pf} onChange={(v) => update({ pf: v })} min={0.1} max={1} step={0.01} />
+                  <NumberField label="Power factor" tip={"cos \u03c6 of the load \u2014 how much of the apparent power (kVA) is actually real power (kW). A lower PF means more current for the same kW, directly increasing design current and the required cable size."} value={input.pf} onChange={(v) => update({ pf: v })} min={0.1} max={1} step={0.01} positive />
                 </>
               ) : (
                 <div className="col-span-2">

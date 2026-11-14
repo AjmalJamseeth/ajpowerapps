@@ -46,6 +46,7 @@ export function NumberField({
   max,
   step = "any",
   disabled,
+  positive,
 }: {
   label: string;
   hint?: string;
@@ -57,6 +58,8 @@ export function NumberField({
   max?: number;
   step?: string | number;
   disabled?: boolean;
+  /** the value must be greater than zero (a divisor or a physical size) */
+  positive?: boolean;
 }) {
   const conv = unit ? UNIT_ALTS[unit] : undefined;
   const useAlt = useAltUnit(unit) && !!conv;
@@ -64,6 +67,12 @@ export function NumberField({
   const limit = (v: number | undefined) => (v == null ? undefined : show(v));
   // Fahrenheit is not proportional to Celsius, so min/max are converted point by point.
   const lo = limit(min), hi = limit(max);
+  const problem =
+    value == null || disabled ? null
+    : positive && value <= 0 ? "Enter a value greater than 0 — the result is not valid otherwise."
+    : min != null && value < min ? `Enter a value of at least ${lo}${unit ? ` ${useAlt && conv ? conv.alt : unit}` : ""} — the result is not valid otherwise.`
+    : max != null && value > max ? `Enter a value of at most ${hi}${unit ? ` ${useAlt && conv ? conv.alt : unit}` : ""} — the result is not valid otherwise.`
+    : null;
   return (
     <div>
       <label className="flex items-center text-xs font-medium text-muted">
@@ -83,6 +92,7 @@ export function NumberField({
           max={hi}
           step={step}
           disabled={disabled}
+          aria-invalid={problem ? true : undefined}
           className="w-full rounded-md bg-transparent px-3 py-2 text-sm text-foreground outline-none disabled:cursor-not-allowed"
         />
         {unit && conv ? (
@@ -98,6 +108,7 @@ export function NumberField({
           unit && <span className="pr-3 text-xs text-muted">{unit}</span>
         )}
       </div>
+      {problem && <p role="alert" className="mt-1 text-xs text-fail">{problem}</p>}
     </div>
   );
 }

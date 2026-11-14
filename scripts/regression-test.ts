@@ -58,6 +58,7 @@ import { parseLog, checkAgainstLog, logIssues, sclInfo } from "../src/lib/config
 import { validateTags } from "../src/lib/tagvalidate";
 import { machineFromReport, parseApprovals, analysePatches } from "../src/lib/patchreg";
 import { createHash } from "crypto";
+import { execSync } from "child_process";
 import { existsSync } from "fs";
 import { parseIp as ipParse, parseMask as ipMask, subnetOf as ipSubnet, ipStr as ipToStr, specialRange as ipSpecial } from "../src/lib/ipv4";
 import { calcScadaConnect, DEFAULT_SCADA_CONNECT_INPUT } from "../src/lib/scadaconnect";
@@ -426,6 +427,9 @@ section("Battery & DC System Sizing");
   assertClose("Governing section demand = 110.0", r?.maxA, 110.0, 0.1);
   assertClose("Section 2 = 5*Kt(25)+30*Kt(10) = 54.25", r?.rows[1]?.a, 54.25, 0.1);
 
+  assertTrue("Default duty cycle stays inside the Kt table (no range error)", r !== null && r.ktRangeError === null);
+  const shortTable = calcBattery({ ...DEFAULT_BATTERY_INPUT, ktTable: DEFAULT_BATTERY_INPUT.ktTable.filter((k) => k.t <= 30) }, true);
+  assertTrue("Kt table ending at 30 min with a 110 min duty cycle: range error, no silent under-size (was 78.75 Ah instead of 110 Ah)", shortTable !== null && shortTable.ktRangeError !== null && shortTable.ktRangeError.neededMin === 110 && shortTable.ktRangeError.tableMaxMin === 30);
   const noPeriods = calcBattery({ ...DEFAULT_BATTERY_INPUT, periods: [] }, true);
   assertNoThrow("Empty duty cycle does not throw", () => calcBattery({ ...DEFAULT_BATTERY_INPUT, periods: [] }, true));
 }
@@ -689,6 +693,9 @@ section("Motor Calculator");
   assertEqual("Voltage dip check passes (< 15% limit)", r.dipPass, true);
   assertEqual("Feeder ampacity (28A+14A) = 49A", r.feed?.ampacityA, 49);
   assertEqual("Feeder OCPD = 50+14 = 64A rounded DOWN to 60A (NEC 430.62)", r.feed?.ocpdA, 60);
+  assertClose("Overload from the 32 A nameplate FLA (NEC 430.32), not the 34 A table FLC = 36.8A", r.overloadA, 36.8, 0.2);
+  assertClose("Disconnect stays on the table FLC (NEC 430.110) = 39.1A", r.discA, 39.1, 0.2);
+  assertTrue("Without a nameplate FLA the overload falls back to the table FLC and says so", calcMotor({ ...DEFAULT_MOTOR_INPUT, necNameplateFla: null }).overloadBasis === "table");
 
   const iec = calcMotor({ ...DEFAULT_MOTOR_INPUT, standard: "iec", nameplateFlc: 42, iecMargin: 1.1 });
   assertClose("IEC design current = 46.2A (42 × 1.1 margin)", iec.iecDesignA, 46.2, 0.5);
@@ -2515,7 +2522,9 @@ section("Worked examples (November 2026)");
   assertTrue("E5: k Cu 250 °C = 176, 450 °C = 220 (BS 7430 Table 4)", Math.abs(kAdiabatic("Cu", 250) - 175.8) < 0.5 && Math.abs(kAdiabatic("Cu", 450) - 220.4) < 0.5);
   assertTrue("E5: BS 7430 Table 4 steel 250 °C = 64, Cu 500 °C = 228", Math.round(kAdiabatic("GS", 250)) === 64 && Math.round(kAdiabatic("Cu", 500)) === 228);
   assertClose("E5: 25 kA, 1 s, bolted → 142 mm²", calcSmin(25000, 1, "Cu", 250), 142.19, 0.05);
-  assertClose("Earthing default: conductor sized on If·Df (10 kA, 0.5 s, 250 °C) = 40.2 mm²", calcEarthing(DEFAULT_EARTHING_INPUT).Smin, (10000 * Math.sqrt(0.5)) / kAdiabatic("Cu", 250), 0.01);
+  assertClose("Earthing default (BS 7430): conductor sized on If·Df (10 kA, 0.5 s, 250 °C) = 40.2 mm²", calcEarthing(DEFAULT_EARTHING_INPUT).SminBs7430, (10000 * Math.sqrt(0.5)) / kAdiabatic("Cu", 250), 0.01);
+  assertClose("Earthing default (IEEE 80 Eq. 37, hard-drawn Cu, 40 °C → 250 °C, 10 kA, 0.5 s) = 42.2 mm²", calcEarthing(DEFAULT_EARTHING_INPUT).SminIeee80, 42.21, 0.3);
+  assertTrue("Earthing: the governing conductor size is the larger of IEEE 80 and BS 7430", calcEarthing(DEFAULT_EARTHING_INPUT).Smin === Math.max(calcEarthing(DEFAULT_EARTHING_INPUT).SminIeee80, calcEarthing(DEFAULT_EARTHING_INPUT).SminBs7430));
 }
 
 {
@@ -2777,6 +2786,11 @@ section("Worked examples (November 2026)");
   section("Phase C — AJ Collector and Windows Health Analyser");
   const ps = readFileSync("public/tools/AJ-Collector.ps1");
   assertEqual("Published collector matches the SHA-256 shown on the page", createHash("sha256").update(ps).digest("hex").toUpperCase(), COLLECTOR_SHA256);
+  // The site serves the bytes stored in git, not the local working copy: they must be identical
+  // (a line-ending difference once made the published checksum wrong on the live site).
+  let staged: Buffer | null = null;
+  try { staged = execSync("git show :public/tools/AJ-Collector.ps1", { maxBuffer: 1 << 24, stdio: ["ignore", "pipe", "ignore"] }); } catch { staged = null; }
+  assertTrue("Collector stored in git is byte-identical to the file whose SHA-256 is published (skipped outside a git checkout)", staged === null || Buffer.compare(staged, ps) === 0);
   const pst = ps.toString("utf8");
   assertTrue("Collector is ASCII-only and uses only read commands (no Set-/Stop-/Start-/Remove-/New-Item/Restart-/Invoke-WebRequest)", !/[^\x00-\x7F]/.test(pst) && !/\b(Set-(Item|ItemProperty|Service|NetFirewall|Content|ExecutionPolicy|Date)|Stop-|Start-Service|Restart-|Remove-|New-Item|Invoke-WebRequest|Invoke-RestMethod|Disable-|Enable-|-Repair)\b/i.test(pst.replace(/^\s*#.*$/gm, "").replace(/<#[\s\S]*?#>/g, "")));
   const wr = parseReport(readFileSync("public/samples/AJCollector_SAMPLE_SCADA-SRV01.json", "utf8"));

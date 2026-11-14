@@ -72,7 +72,10 @@ export default function OhlVoltageRegulationPage() {
               ) : (
                 <ResultCard title="Voltage regulation">
                   <ResultRow label="Voltage drop" value={`${result.voltageDropV.toFixed(1)} V`} />
-                  <ResultRow label="Regulation" value={`${result.regulationPct!.toFixed(2)}%`} />
+                  <ResultRow label="Voltage drop (% of sending voltage)" value={`${result.regulationPct!.toFixed(2)}%`} />
+                  {result.receivingVoltageKv != null && result.receivingVoltageKv > 0 && (
+                    <ResultRow label="Regulation (% of receiving voltage)" value={`${((result.voltageDropV! / (result.receivingVoltageKv * 1000)) * 100).toFixed(2)}%`} />
+                  )}
                   <ResultRow label="Receiving-end voltage" value={`${result.receivingVoltageKv!.toFixed(3)} kV`} />
                 </ResultCard>
               )}

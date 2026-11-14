@@ -123,8 +123,8 @@ export default function CableTrayFillPage() {
                     { value: "solid", label: "Solid-Bottom (40%)" },
                   ]} />
                   <div />
-                  <NumberField label="Tray Width" unit="mm" tip={"Internal usable width of the tray, from the manufacturer's datasheet."} value={input.iecWidthMm} onChange={(v) => update({ iecWidthMm: v })} min={0} />
-                  <NumberField label="Tray Depth" unit="mm" tip={"Internal usable depth (side-rail height) of the tray. Unlike NEC, the simple percentage rule uses the actual tray depth directly, with no capping convention."} value={input.iecDepthMm} onChange={(v) => update({ iecDepthMm: v })} min={0} />
+                  <NumberField label="Tray Width" unit="mm" tip={"Internal usable width of the tray, from the manufacturer's datasheet."} value={input.iecWidthMm} onChange={(v) => update({ iecWidthMm: v })} min={0} positive />
+                  <NumberField label="Tray Depth" unit="mm" tip={"Internal usable depth (side-rail height) of the tray. Unlike NEC, the simple percentage rule uses the actual tray depth directly, with no capping convention."} value={input.iecDepthMm} onChange={(v) => update({ iecDepthMm: v })} min={0} positive />
                 </Section>
                 <div className="rounded-xl border border-border bg-surface p-6">
                   <h3 className="text-base font-semibold text-foreground">Cables</h3>

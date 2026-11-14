@@ -75,6 +75,12 @@ export default function IdmtEarthFaultPage() {
                 <ResultCard title="Earth fault relay response">
                   <ResultRow label="Relay (secondary) current" value={`${result.relayCurrent.toFixed(2)} A`} />
                   <ResultRow label="Plug setting multiplier" value={`${result.psm!.toFixed(2)}×`} />
+                  {result.psm! > 20 && (
+                    <p className="text-xs text-accent">
+                      Above 20× pickup: IEC 60255-151 defines the curve only up to 20× the setting, and most relays flatten the curve there
+                      (fixed minimum time). The time shown is the curve equation; check the relay manual for its behaviour above 20×.
+                    </p>
+                  )}
                   <ResultRow label="IDMT operating time" value={result.operatingTimeS != null ? `${result.operatingTimeS.toFixed(3)} s` : "No trip (below pickup)"} />
                   {result.instantaneousOperates != null && (
                     <CheckRow label="Instantaneous stage" value={result.instantaneousOperates ? `Operates in ${result.instantaneousTimeS}s` : "Does not operate"} pass={result.instantaneousOperates ? true : null} />

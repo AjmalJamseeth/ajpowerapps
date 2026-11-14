@@ -125,9 +125,9 @@ export default function FaultPropagationPage() {
         <div className="mt-8 grid gap-6 lg:grid-cols-5">
           <div className="space-y-6 lg:col-span-3">
             <Section title="Base & system">
-              <NumberField label="Base kVA" unit="kVA" value={input.baseKva} onChange={(v) => update({ baseKva: v })} min={1} />
-              <NumberField label="System voltage (line-line)" unit="kV" value={input.systemKv} onChange={(v) => update({ systemKv: v })} min={0} step={0.001} />
-              <NumberField label="Utility/source fault level" unit="MVA" value={input.sourceFaultMva} onChange={(v) => update({ sourceFaultMva: v })} min={0} />
+              <NumberField label="Base kVA" unit="kVA" value={input.baseKva} onChange={(v) => update({ baseKva: v })} min={1} positive />
+              <NumberField label="System voltage (line-line)" unit="kV" value={input.systemKv} onChange={(v) => update({ systemKv: v })} min={0} step={0.001} positive />
+              <NumberField label="Utility/source fault level" unit="MVA" value={input.sourceFaultMva} onChange={(v) => update({ sourceFaultMva: v })} min={0} positive />
             </Section>
 
             <Section title="Series elements (source → load)">
@@ -146,7 +146,7 @@ export default function FaultPropagationPage() {
                   <ResultRow label="Source %Z (at base)" value={`${result.sourcePctZ!.toFixed(3)}%`} />
                   <div className="my-2 border-t border-border" />
                   {result.points.map((p, i) => (
-                    <ResultRow key={i} label={p.label} value={`${p.faultCurrentKa.toFixed(2)} kA (${p.faultMva.toFixed(1)} MVA)`} />
+                    <ResultRow key={i} label={p.label} value={i === 0 ? `${p.faultMva.toFixed(1)} MVA (source fault level — upstream of the first element, not a current at ${input.systemKv} kV)` : `${p.faultCurrentKa.toFixed(2)} kA (${p.faultMva.toFixed(1)} MVA)`} />
                   ))}
                 </ResultCard>
               )}

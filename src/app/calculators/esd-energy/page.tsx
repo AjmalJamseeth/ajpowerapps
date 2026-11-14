@@ -58,8 +58,8 @@ export default function EsdEnergyPage() {
         <div className="mt-8 grid gap-6 lg:grid-cols-5">
           <div className="space-y-6 lg:col-span-3">
             <Section title="Discharge parameters">
-              <NumberField label="Capacitance" unit="pF" tip="The isolated conductive part's capacitance to ground/earth." value={input.capacitancePf} onChange={(v) => update({ capacitancePf: v })} min={0} />
-              <NumberField label="Charged voltage" unit="V" tip="The voltage the part is charged to, e.g. from a charge-generating process (fluid flow, powder handling, friction)." value={input.voltageV} onChange={(v) => update({ voltageV: v })} min={0} />
+              <NumberField label="Capacitance" unit="pF" tip="The isolated conductive part's capacitance to ground/earth." value={input.capacitancePf} onChange={(v) => update({ capacitancePf: v })} min={0} positive />
+              <NumberField label="Charged voltage" unit="V" tip="The voltage the part is charged to, e.g. from a charge-generating process (fluid flow, powder handling, friction)." value={input.voltageV} onChange={(v) => update({ voltageV: v })} min={0} positive />
               <NumberField label="Minimum Ignition Energy (MIE)" unit="mJ" tip="The specific substance's own tested MIE — from IEC 60079-20-1 data or the material's safety data sheet. There is no universal value; this must be substance-specific." value={input.mieMj} onChange={(v) => update({ mieMj: v })} min={0} step={0.001} />
               <SelectField<GasGroupEsd>
                 label="Gas group (for guidance only)"

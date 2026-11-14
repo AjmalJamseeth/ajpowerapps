@@ -40,6 +40,17 @@ export function kAdiabatic(mat: ConductorMaterial, tmC: number, tiC = 30): numbe
   return K * Math.sqrt(Math.log((tm + beta) / (tiC + beta)));
 }
 
+/**
+ * IEEE Std 80-2013 Eq. 37 fault-current density (A/mm² for 1 s), from Table 1 material constants and the
+ * standard's 40 °C ambient: copper = commercial hard-drawn (97 % conductivity), steel = zinc-coated steel,
+ * stainless = AISI 304.
+ */
+export function kIeee80(mat: ConductorMaterial, tmC: number, taC = 40): number {
+  const [ar, K0, rho, tcap, tmax] = mat === "SS" ? [0.0013, 749, 72, 4.03, 1400] : mat === "GS" ? [0.0032, 293, 20.1, 3.93, 419] : [0.00381, 242, 1.78, 3.42, 1084];
+  const tm = Math.min(tmC, tmax);
+  return 1000 * Math.sqrt(((tcap * 1e-4) / (ar * rho)) * Math.log((K0 + tm) / (K0 + taC)));
+}
+
 // ---- IEEE 80 formulas ----
 export function calcCs(rho: number, rhos: number | null, hs: number): number {
   if (!rhos || rho === rhos) return 1.0;
@@ -191,8 +202,11 @@ export interface EarthingResult {
   IG: number;
   Etouch: number;
   Estep: number;
-  Smin: number;
-  kCond: number; // fault-current density used for conductor sizing, A/mm² (1 s)
+  Smin: number; // governing (larger) of the BS 7430 and IEEE 80 sizes
+  kCond: number; // BS 7430 fault-current density, A/mm² (1 s), from 30 °C
+  SminBs7430: number;
+  SminIeee80: number;
+  kIeee80: number; // IEEE 80 Eq. 37 density, A/mm² (1 s), from 40 °C ambient
   Lc: number;
   A: number;
   Lt: number;
@@ -232,7 +246,10 @@ export function calcEarthing(input: EarthingInput): EarthingResult {
   // split factor Sf is not applied here.
   const tmC = input.maxTempC ?? 250;
   const kCond = kAdiabatic(input.condMat, tmC);
-  const Smin = calcSmin(input.If * input.Df, input.tf, input.condMat, tmC);
+  const SminBs7430 = calcSmin(input.If * input.Df, input.tf, input.condMat, tmC);
+  const kI80 = kIeee80(input.condMat, tmC);
+  const SminIeee80 = (input.If * input.Df * Math.sqrt(input.tf)) / kI80;
+  const Smin = Math.max(SminBs7430, SminIeee80);
 
   let mesh: EarthingResult["mesh"] = null;
   if (input.premiumEnabled && Rg !== null && input.nx > 1 && input.ny > 1) {
@@ -251,7 +268,7 @@ export function calcEarthing(input: EarthingInput): EarthingResult {
     mesh = { Km, Ki, Lm, Em, Ks, Ls, Es, D_avg, n_geom, touchPass: Em <= Etouch, stepPass: Es <= Estep };
   }
 
-  return { Cs, rhos, IG, Etouch, Estep, Smin, kCond, Lc, A, Lt, Rg, GPR, mesh };
+  return { Cs, rhos, IG, Etouch, Estep, Smin, kCond, SminBs7430, SminIeee80, kIeee80: kI80, Lc, A, Lt, Rg, GPR, mesh };
 }
 
 export const DEFAULT_EARTHING_INPUT: EarthingInput = {

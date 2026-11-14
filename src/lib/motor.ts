@@ -113,6 +113,9 @@ export interface MotorInput {
   voltage: number;
   syncPf: "100" | "90" | "80";
   nameplateFlc: number | null;
+  /** NEC mode: motor nameplate full-load current. NEC 430.6(A)(2) / 430.32 size overload protection on the
+   *  nameplate current, while conductors, disconnect and short-circuit protection use the table FLC. */
+  necNameplateFla?: number | null;
   iecMargin: number;
   sfHighTemp: boolean; // true = 125%, false = 115%
   deviceType: DeviceType;
@@ -135,6 +138,7 @@ export const DEFAULT_MOTOR_INPUT: MotorInput = {
   voltage: 460,
   syncPf: "100",
   nameplateFlc: 42,
+  necNameplateFla: 32,
   iecMargin: 1.0,
   sfHighTemp: false,
   deviceType: "td",
@@ -157,6 +161,8 @@ export interface MotorResult {
   branchAmpacityA: number | null;
   discA: number | null;
   overloadA: number | null;
+  /** current the overload setting is based on: "nameplate" (correct per NEC 430.32) or "table" (nameplate not entered) */
+  overloadBasis: "nameplate" | "table";
   maxOcpdA: number | null;
   maxOcpdExceptionA: number | null;
   iecDesignA: number | null;
@@ -183,11 +189,12 @@ export function calcMotor(input: MotorInput): MotorResult {
     maxOcpdExceptionA: number | null = null,
     iecDesignA: number | null = null;
 
+  const overloadBasis: "nameplate" | "table" = nec ? (input.necNameplateFla != null && input.necNameplateFla > 0 ? "nameplate" : "table") : "nameplate";
   if (flc != null) {
     branchAmpacityA = 1.25 * flc;
     discA = 1.15 * flc;
     const ovlPct = input.sfHighTemp ? 125 : 115;
-    overloadA = (ovlPct / 100) * flc;
+    overloadA = (ovlPct / 100) * (overloadBasis === "nameplate" ? (input.necNameplateFla as number) : flc);
     if (nec) {
       const cat = ocpdCategory(input.phase, input.type);
       const pct = { ntd: cat.ntd, td: cat.td, itb: cat.itb }[input.deviceType];
@@ -238,5 +245,5 @@ export function calcMotor(input: MotorInput): MotorResult {
     feed = { largestDesc: largest.desc + (largest.wound ? ", wound-rotor" : ""), ampacityA, ocpdA, iecDesignA: iecFeedA };
   }
 
-  return { flc, branchAmpacityA, discA, overloadA, maxOcpdA, maxOcpdExceptionA, iecDesignA, startCurrentA, startKva, dipPct, dipPass, feed };
+  return { flc, branchAmpacityA, discA, overloadA, overloadBasis, maxOcpdA, maxOcpdExceptionA, iecDesignA, startCurrentA, startKva, dipPct, dipPass, feed };
 }

@@ -128,6 +128,9 @@ function computeSections(periods: BattPeriod[], ktTable: BattKtPoint[]) {
 }
 
 export interface BatteryResult {
+  /** Set when a duty-cycle time is longer than the last point of the Kt table: Kt cannot be
+   *  extrapolated (holding it constant under-sizes the battery), so no capacity is given. */
+  ktRangeError: { neededMin: number; tableMaxMin: number } | null;
   rows: BattSectionRow[];
   maxA: number;
   maxSection: number;
@@ -155,6 +158,10 @@ export function calcBattery(input: BatteryInput, premiumEnabled: boolean): Batte
   const ktTable = input.ktTable.filter((k) => k.t > 0);
   const sectionResult = computeSections(periods, ktTable);
   if (!sectionResult) return null;
+  // Longest time for which a Kt value is needed: the whole duty cycle, or a random load's duration.
+  const tableMax = ktTable.length ? Math.max(...ktTable.map((k) => k.t)) : 0;
+  const neededMax = Math.max(periods.reduce((s, p) => s + (p.duration || 0), 0), ...(premiumEnabled ? input.randomLoads.filter((r) => r.duration > 0).map((r) => r.duration) : [0]));
+  const ktRangeError = neededMax > tableMax + 1e-9 ? { neededMin: neededMax, tableMaxMin: tableMax } : null;
 
   const randomLoads = premiumEnabled ? input.randomLoads.filter((r) => r.duration > 0) : [];
   const randomSum = randomLoads.reduce((s, r) => s + (r.current || 0) * ktAt(r.duration, ktTable), 0);
@@ -195,6 +202,7 @@ export function calcBattery(input: BatteryInput, premiumEnabled: boolean): Batte
   }
 
   return {
+    ktRangeError,
     rows: sectionResult.rows,
     maxA: sectionResult.maxA,
     maxSection: sectionResult.maxSection,

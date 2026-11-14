@@ -18,6 +18,19 @@ export default function BatteryResults({ result }: { input: BatteryInput; result
     );
   }
 
+  if (result.ktRangeError) {
+    return (
+      <div className="rounded-xl border border-fail/50 bg-surface p-6">
+        <h3 className="text-base font-semibold text-foreground">Results</h3>
+        <div className="mt-4 rounded-lg border border-fail/40 bg-fail/10 p-4 text-sm text-foreground">
+          The duty cycle needs a capacity factor Kt for {fmt(result.ktRangeError.neededMin, 0)} min, but the Kt table ends at{" "}
+          {fmt(result.ktRangeError.tableMaxMin, 0)} min. Kt keeps rising with time, so it cannot be extended from the last point — doing so
+          under-sizes the battery. Add the manufacturer&apos;s Kt values up to at least {fmt(result.ktRangeError.neededMin, 0)} min to get a result.
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div className="rounded-xl border border-border bg-surface p-6">

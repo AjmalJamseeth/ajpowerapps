@@ -147,7 +147,7 @@ export default function ConduitFillPage() {
                   />
                   <div />
                   {input.iecShape === "conduit" ? (
-                    <NumberField label="Bore Diameter" unit="mm" tip={"The actual internal diameter of the conduit in mm, from the manufacturer's datasheet for the specific conduit being specified. Bore varies by wall thickness even at the same nominal/trade size, so use the real bore rather than the nominal size."} value={input.iecBoreDiaMm} onChange={(v) => update({ iecBoreDiaMm: v })} min={0} />
+                    <NumberField label="Bore Diameter" unit="mm" tip={"The actual internal diameter of the conduit in mm, from the manufacturer's datasheet for the specific conduit being specified. Bore varies by wall thickness even at the same nominal/trade size, so use the real bore rather than the nominal size."} value={input.iecBoreDiaMm} onChange={(v) => update({ iecBoreDiaMm: v })} min={0} positive />
                   ) : (
                     <>
                       <NumberField label="Width" unit="mm" tip={"Internal (usable) width of the trunking cross-section, from the manufacturer's datasheet."} value={input.iecWidthMm} onChange={(v) => update({ iecWidthMm: v })} min={0} />

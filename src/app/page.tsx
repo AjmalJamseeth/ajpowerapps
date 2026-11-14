@@ -1,3 +1,4 @@
+import { TOTAL_EXAMPLES } from "@/lib/workedExamples";
 import Link from "next/link";
 import { AUTOMATED_CHECKS } from "@/lib/siteFacts";
 import SiteSearch from "@/components/SiteSearch";
@@ -217,8 +218,8 @@ export default function Home() {
                 <li>Each module names the standard it follows, and the clause or table wherever one applies.</li>
                 <li>Tool guides explain what each tool does, what it needs, how it calculates and where it stops — the knowledge, not only the number.</li>
                 <li>Rule-of-thumb figures (e.g. altitude/ambient derating rates without a full thermal model) are labeled as such, not dressed up as normative values.</li>
-                <li>Core results need no signup — deeper analysis (full harmonic breakdowns, saturation studies, multi-site aggregation) is clearly marked as advanced.</li>
-                <li>Hover tooltips and a worked example on every calculator, so the tool teaches the standard as you use it.</li>
+                <li>No account, no signup and nothing to install: every tool and every result is open to everyone.</li>
+                <li>Hover tooltips on every input and {TOTAL_EXAMPLES} step-by-step worked examples, so the tools teach the standard as you use them.</li>
                 <li>Runs entirely in the browser — no installation, no plugin, results update live as inputs change.</li>
               </ul>
             </div>

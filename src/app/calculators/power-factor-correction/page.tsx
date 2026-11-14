@@ -69,8 +69,8 @@ export default function PfcPage() {
                   { value: 60, label: "60 Hz" },
                 ]}
               />
-              <NumberField label="Supply voltage" hint="V L-L for 3ph" unit="V" tip={"The system voltage at the point the capacitor bank connects \u2014 enter line-to-line voltage for 3-phase."} value={input.voltage} onChange={(v) => update({ voltage: v })} min={1} />
-              <NumberField label="Active load P" unit="kW" tip={"The real (working) power the load draws \u2014 correction doesn't change this, only the reactive power drawn alongside it. Use actual metered or demand kW, not connected/installed capacity."} value={input.activeLoadKw} onChange={(v) => update({ activeLoadKw: v })} min={0.1} />
+              <NumberField label="Supply voltage" hint="V L-L for 3ph" unit="V" tip={"The system voltage at the point the capacitor bank connects \u2014 enter line-to-line voltage for 3-phase."} value={input.voltage} onChange={(v) => update({ voltage: v })} min={1} positive />
+              <NumberField label="Active load P" unit="kW" tip={"The real (working) power the load draws \u2014 correction doesn't change this, only the reactive power drawn alongside it. Use actual metered or demand kW, not connected/installed capacity."} value={input.activeLoadKw} onChange={(v) => update({ activeLoadKw: v })} min={0.1} positive />
               <NumberField label="Existing power factor PF₁" tip={"The load's current (uncorrected) power factor \u2014 cos \u03c6 before any capacitors are added. A lower value means more reactive current for the same real power, and more correction (Qc) needed."} value={input.pf1} onChange={(v) => update({ pf1: v })} min={0.1} max={0.999} step={0.01} />
               <NumberField label="Target power factor PF₂" tip={"The power factor you want to correct up to. Often set by the utility's power-factor-penalty threshold (commonly 0.90-0.95) rather than pushing all the way to unity."} value={input.pf2} onChange={(v) => update({ pf2: v })} min={0.1} max={1.0} step={0.01} />
             </Section>

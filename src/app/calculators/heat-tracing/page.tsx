@@ -59,9 +59,9 @@ export default function HeatTracingPage() {
         <div className="mt-8 grid gap-6 lg:grid-cols-5">
           <div className="space-y-6 lg:col-span-3">
             <Section title="Pipe & insulation">
-              <NumberField label="Pipe outer diameter" unit="mm" tip="Outer diameter of the bare pipe, before insulation." value={input.pipeOuterDiameterMm} onChange={(v) => update({ pipeOuterDiameterMm: v })} min={0} />
-              <NumberField label="Insulation thickness" unit="mm" value={input.insulationThicknessMm} onChange={(v) => update({ insulationThicknessMm: v })} min={0} />
-              <NumberField label="Insulation thermal conductivity" unit="W/(m·K)" hint="k" tip="Mineral wool ≈0.04, polyisocyanurate (PIR) ≈0.025, calcium silicate ≈0.06 — use the manufacturer's value at the mean insulation temperature." value={input.insulationK} onChange={(v) => update({ insulationK: v })} min={0.001} step={0.001} />
+              <NumberField label="Pipe outer diameter" unit="mm" tip="Outer diameter of the bare pipe, before insulation." value={input.pipeOuterDiameterMm} onChange={(v) => update({ pipeOuterDiameterMm: v })} min={0} positive />
+              <NumberField label="Insulation thickness" unit="mm" value={input.insulationThicknessMm} onChange={(v) => update({ insulationThicknessMm: v })} min={0} positive />
+              <NumberField label="Insulation thermal conductivity" unit="W/(m·K)" hint="k" tip="Mineral wool ≈0.04, polyisocyanurate (PIR) ≈0.025, calcium silicate ≈0.06 — use the manufacturer's value at the mean insulation temperature." value={input.insulationK} onChange={(v) => update({ insulationK: v })} min={0.001} step={0.001} positive />
               <NumberField label="Maintain temperature" unit="°C" tip="The pipe/fluid temperature to be maintained." value={input.maintainTempC} onChange={(v) => update({ maintainTempC: v })} />
               <NumberField label="Design minimum ambient" unit="°C" tip="The coldest ambient temperature the circuit must be designed for — worst case, not average." value={input.minAmbientTempC} onChange={(v) => update({ minAmbientTempC: v })} />
               <NumberField label="Design safety factor" tip="Multiplier applied to the computed heat loss for installation losses, thermal contact resistance and margin — commonly 1.2-1.5." value={input.designFactor} onChange={(v) => update({ designFactor: v })} min={1} step={0.05} />

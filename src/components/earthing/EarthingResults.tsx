@@ -34,7 +34,9 @@ export default function EarthingResults({ result }: { result: EarthingResult }) 
           <div className="col-span-2 rounded-lg border border-border bg-surface-2 p-4">
             <div className="text-xs text-muted">Minimum conductor size</div>
             <div className="mt-1 text-xl font-semibold text-foreground">{fmt(result.Smin, 1, " mm²")}</div>
-            <div className="mt-0.5 text-xs text-muted">S = If·Df·√t / k, k = {fmt(result.kCond, 0, " A/mm²")} (BS 7430 9.7)</div>
+            <div className="mt-0.5 text-xs text-muted">
+              S = If·Df·√t / k — the larger of: IEEE 80 Eq. 37 (hard-drawn copper / zinc-coated steel from 40 °C, k = {fmt(result.kIeee80, 0, " A/mm²")}) {fmt(result.SminIeee80, 1, " mm²")}; BS 7430 9.7 (from 30 °C, k = {fmt(result.kCond, 0, " A/mm²")}) {fmt(result.SminBs7430, 1, " mm²")}.
+            </div>
           </div>
         </div>
       </div>
