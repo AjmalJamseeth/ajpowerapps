@@ -1,5 +1,7 @@
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
+import { JsonLd } from "@/components/JsonLd";
+import { collectionJsonLd } from "@/lib/seo";
 import { DOMAIN_LIST, suitesOf } from "@/lib/domains";
 import { pageMeta } from "@/lib/seo";
 
@@ -12,6 +14,7 @@ export const metadata = pageMeta(
 export default function SuitesPage() {
   return (
     <div className="flex flex-1 flex-col">
+      <JsonLd data={[collectionJsonLd("/suites", "Engineering suites", "Full engineering applications for electrical power and SCADA work.", DOMAIN_LIST.flatMap((d) => suitesOf(d.id)).map((s) => ({ name: s.name, path: s.href })))]} />
       <NavBar />
       <div className="mx-auto w-full max-w-6xl px-6 py-10">
         <div className="kicker">Power · protection · automation</div>

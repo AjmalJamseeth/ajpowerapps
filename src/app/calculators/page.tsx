@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { categoryHref } from "@/lib/categories";
 import NavBar from "@/components/NavBar";
+import { JsonLd } from "@/components/JsonLd";
+import { collectionJsonLd } from "@/lib/seo";
 import SiteSearch from "@/components/SiteSearch";
 import { buildSearchIndex } from "@/lib/searchIndex";
 import { GROUP_ICONS } from "@/components/groupIcons";
@@ -40,6 +42,7 @@ function CalcTile({ c }: { c: CalcCard }) {
 export default function CalculatorsIndex() {
   return (
     <div className="flex flex-1 flex-col">
+      <JsonLd data={[collectionJsonLd("/calculators", "Electrical & SCADA engineering calculators", "All AJapps calculators, engineering suites and analysers, grouped by section and category.", [...new Map(CALCULATOR_GROUPS.flatMap((g) => g.calculators.filter((c) => c.status === "live").map((c) => [c.href, { name: c.name, path: c.href }]))).values()])]} />
       <NavBar />
       <div className="mx-auto w-full max-w-6xl px-6 py-16">
         <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">Calculators</h1>

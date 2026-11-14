@@ -62,6 +62,7 @@ const HOME_JSON_LD = [
     name: "AJapps",
     alternateName: ["AJ Power Apps", "ajpowerapps.com"],
     url: SITE_URL,
+    logo: `${SITE_URL}/icon-512.png`,
     founder: { "@type": "Person", name: "Ajmal Jamseeth", jobTitle: "Electrical Engineer", url: `${SITE_URL}/about` },
   },
 ];

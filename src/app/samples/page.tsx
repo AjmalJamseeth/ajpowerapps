@@ -1,5 +1,7 @@
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
+import { JsonLd } from "@/components/JsonLd";
+import { collectionJsonLd } from "@/lib/seo";
 import { pageMeta } from "@/lib/seo";
 import { SAMPLE_FILES } from "@/lib/samples";
 
@@ -12,6 +14,7 @@ export const metadata = pageMeta(
 export default function SamplesPage() {
   return (
     <div className="flex flex-1 flex-col">
+      <JsonLd data={[collectionJsonLd("/samples", "Sample files", "Sample files to try every IEC 61850, SCADA and electrical tool, with what to expect.", SAMPLE_FILES.map((f) => ({ name: f.title, path: `/samples/${f.file}` })))]} />
       <NavBar />
       <div className="mx-auto w-full max-w-5xl px-6 py-10">
         <div className="kicker">Practise on real files</div>

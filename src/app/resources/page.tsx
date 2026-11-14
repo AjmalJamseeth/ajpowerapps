@@ -1,5 +1,7 @@
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
+import { JsonLd } from "@/components/JsonLd";
+import { collectionJsonLd } from "@/lib/seo";
 import { BookOpen, GraduationCap } from "lucide-react";
 import { TOTAL_GUIDES } from "@/lib/guides";
 import { TOTAL_EXAMPLES } from "@/lib/workedExamples";
@@ -11,6 +13,7 @@ export const metadata = pageMeta("/resources", "Guides & Worked Examples", "Guid
 export default function ResourcesHubPage() {
   return (
     <div className="flex flex-1 flex-col">
+      <JsonLd data={[collectionJsonLd("/resources", "Guides & worked examples", "Guides and worked examples that go with the AJapps tools.", [{ name: "Guides", path: "/guides" }, { name: "Worked examples", path: "/examples" }, { name: "Sample files", path: "/samples" }, { name: "Engineering suites", path: "/suites" }])]} />
       <NavBar />
 
       <div className="mx-auto w-full max-w-5xl px-6 py-10">

@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx scripts/regression-test.ts"
+    "test": "tsx scripts/regression-test.ts",
+    "seo:dates": "node scripts/seo-dates.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "chart.js": "^4.5.1",
     "html2canvas-pro": "^2.3.3",
     "jspdf": "^4.2.1",

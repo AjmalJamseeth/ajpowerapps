@@ -1,5 +1,7 @@
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
+import { JsonLd } from "@/components/JsonLd";
+import { collectionJsonLd } from "@/lib/seo";
 import SiteSearch from "@/components/SiteSearch";
 import { buildSearchIndex } from "@/lib/searchIndex";
 import { categoryHref } from "@/lib/categories";
@@ -18,6 +20,7 @@ export function DomainHub({ id }: { id: DomainId }) {
   const tone = id === "electrical" ? { text: "text-accent", border: "border-accent/40", bg: "bg-accent/10", hover: "hover:border-accent/60" } : { text: "text-accent-2", border: "border-accent-2/40", bg: "bg-accent-2/10", hover: "hover:border-accent-2/60" };
   return (
     <div className="flex flex-1 flex-col">
+      <JsonLd data={[collectionJsonLd(d.href, d.title, d.intro, [...new Map(groupsOf(id).flatMap((g) => g.calculators.filter((c) => c.status === "live").map((c) => [c.href, { name: c.name, path: c.href }]))).values()])]} />
       <NavBar />
       <section className="hero-band relative overflow-hidden border-b border-border">
         <div className="hero-grid pointer-events-none absolute inset-0" />

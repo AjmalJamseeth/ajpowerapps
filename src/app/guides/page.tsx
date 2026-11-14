@@ -1,5 +1,7 @@
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
+import { JsonLd } from "@/components/JsonLd";
+import { collectionJsonLd } from "@/lib/seo";
 import { CALCULATOR_GROUPS } from "@/lib/calculatorCatalog";
 import { GUIDES, TOTAL_GUIDES } from "@/lib/guides";
 import { pageMeta } from "@/lib/seo";
@@ -15,6 +17,7 @@ export default function GuidesIndexPage() {
 
   return (
     <div className="flex flex-1 flex-col">
+      <JsonLd data={[collectionJsonLd("/guides", "Electrical & SCADA engineering guides", "Plain-language guides for each topic, linked to the tools.", GUIDES.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })))]} />
       <NavBar />
 
       <div className="mx-auto w-full max-w-6xl px-6 py-10">

@@ -39,6 +39,7 @@ export default function AboutPage() {
             name: "AJapps",
             alternateName: ["AJ Power Apps", "ajpowerapps.com"],
             url: SITE_URL,
+            logo: `${SITE_URL}/icon-512.png`,
             founder: person,
           },
           breadcrumbJsonLd([
@@ -66,6 +67,20 @@ export default function AboutPage() {
           </p>
         )}
 
+        <h2 className="mt-12 text-xl font-semibold text-foreground">Background</h2>
+        <p className="mt-3 text-muted">
+          My work is electrical maintenance in heavy industry: protection relay systems and coordination, HV and MV switchgear,
+          transformer asset management and diagnostics (including dissolved gas analysis), SCADA and substation automation, and
+          condition monitoring. The tools on this site come from that work — the checks I needed on site, written down so that
+          other engineers can use them and see exactly how each answer is reached.
+        </p>
+        <ul className="mt-4 grid gap-2 text-sm text-muted sm:grid-cols-2">
+          <li className="rounded-lg border border-border bg-surface px-3 py-2">Protection relays, IDMT grading, CT/VT sizing</li>
+          <li className="rounded-lg border border-border bg-surface px-3 py-2">HV/MV systems, short circuit and earthing</li>
+          <li className="rounded-lg border border-border bg-surface px-3 py-2">Transformer diagnostics and DGA</li>
+          <li className="rounded-lg border border-border bg-surface px-3 py-2">IEC 61850, SCADA networks and commissioning</li>
+        </ul>
+
         <h2 className="mt-12 text-xl font-semibold text-foreground">Why every tool explains itself</h2>
         <p className="mt-3 text-muted">
           When I was a trainee, knowledge came from senior engineers — and often only when they needed a job done. Today information
@@ -89,6 +104,14 @@ export default function AboutPage() {
         <p className="mt-3 text-muted">
           The tools are intended for preliminary engineering. Always verify results against the project&apos;s own standards and
           have final designs reviewed by a qualified engineer.
+        </p>
+
+        <h2 className="mt-12 text-xl font-semibold text-foreground">Contact and corrections</h2>
+        <p className="mt-3 text-muted">
+          Found a wrong result, a missing standard or a tool you need? Use the <span className="text-foreground">Feedback</span> button
+          at the top of any page — it sends the page and your inputs with the message, so the problem can be reproduced. Corrections are
+          listed in the{" "}
+          <Link href="/verification" className="text-accent-2 hover:underline">change log</Link>.
         </p>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-3">

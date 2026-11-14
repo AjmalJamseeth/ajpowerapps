@@ -6,26 +6,82 @@ import { CALC_ARTICLES } from "@/lib/calcArticles";
 export const SITE_URL = "https://www.ajpowerapps.com";
 const BASE = SITE_URL;
 
-/** Shorten to a search-snippet length at a word boundary. */
+/** Shorten to a search-snippet length: a whole sentence if one fits, else a whole clause, else a word boundary. */
 export function snippet(text: string, max = 158): string {
   const t = text.replace(/\s+/g, " ").trim();
   if (t.length <= max) return t;
-  // prefer ending at a full sentence when one fits
-  const sentenceEnd = t.slice(0, max).lastIndexOf(". ");
-  if (sentenceEnd >= 90) return t.slice(0, sentenceEnd + 1);
+  const head = t.slice(0, max);
+  // 1. end at a full sentence when one fits
+  const sentenceEnd = Math.max(head.lastIndexOf(". "), head.lastIndexOf(": "));
+  if (sentenceEnd >= 70) return t.slice(0, sentenceEnd + 1).replace(/:$/, ".");
+  // 2. end at a clause boundary (comma, semicolon, dash) and close it as a sentence
+  const clause = Math.max(head.lastIndexOf(", "), head.lastIndexOf("; "), head.lastIndexOf(" — "), head.lastIndexOf(" – "));
+  if (clause >= 100) return t.slice(0, clause).replace(/[,;:.—–-]+$/, "") + ".";
+  // 3. word boundary
   const cut = t.slice(0, max - 1);
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.—-]+$/, "") + "…";
+}
+
+/** Titles longer than this lose the " | AJapps" suffix; longer than SEO_TITLE_MAX are shortened at a separator. */
+const SUFFIX = " | AJapps";
+export const SEO_TITLE_MAX = 60;
+export function seoTitleOf(title: string): { text: string; absolute: boolean } {
+  if (title.length + SUFFIX.length <= SEO_TITLE_MAX) return { text: title, absolute: false };
+  // a few characters over the limit are better than a broken phrase
+  if (title.length <= SEO_TITLE_MAX + 5) return { text: title, absolute: true };
+  // cut at the last separator that leaves a meaningful title (": ", " – ", " — ", " (", " vs ", ", ")
+  const seps = [": ", " – ", " — ", " (", ", ", " and ", " with ", " for "];
+  let best = -1;
+  for (const sp of seps) { const i = title.lastIndexOf(sp, SEO_TITLE_MAX); if (i >= 28 && i > best) best = i; }
+  let cut = best > 0 ? title.slice(0, best) : title.slice(0, title.lastIndexOf(" ", SEO_TITLE_MAX - 1));
+  // never end on a connecting word ("… at the Farthest Device on a")
+  const STOP = /\s+(a|an|the|on|of|at|to|for|and|or|with|in|by|vs\.?|from|per|into|its|is|before|after|between|using|over|under|against|that|than|when|where|which|[0-9.,]+)$/i;
+  while (STOP.test(cut)) cut = cut.replace(STOP, "");
+  return { text: cut.replace(/[,;:.—–-]+$/, ""), absolute: true };
+}
+
+/** Section of a path for its share image: electrical, scada or the general image. */
+export function ogImageFor(path: string): string {
+  if (path === "/scada" || SCADA_PATHS.has(path)) return "/og/scada.png";
+  if (path === "/electrical" || ELECTRICAL_PATHS.has(path)) return "/og/electrical.png";
+  return "/og/ajapps.png";
+}
+const SCADA_GROUPS = new Set(["iec-61850", "scada-it", "commissioning"]);
+const SCADA_PATHS = new Set<string>();
+const ELECTRICAL_PATHS = new Set<string>();
+for (const g of CALCULATOR_GROUPS) {
+  const set = SCADA_GROUPS.has(g.id) ? SCADA_PATHS : ELECTRICAL_PATHS;
+  set.add(categoryHref(g.id));
+  for (const c of g.calculators) if (!ELECTRICAL_PATHS.has(c.href) && !SCADA_PATHS.has(c.href)) set.add(c.href);
 }
 
 /** Page-level metadata: own title, description and canonical URL. The site title template adds "| AJapps". */
 export function pageMeta(path: string, title: string, description: string): Metadata {
   const desc = snippet(description);
+  const t = seoTitleOf(title);
+  const image = { url: ogImageFor(path), width: 1200, height: 630, alt: "AJapps — electrical power, protection and SCADA engineering tools" };
   return {
-    title,
+    title: t.absolute ? { absolute: t.text } : t.text,
     description: desc,
     alternates: { canonical: path },
-    openGraph: { title, description: desc, url: `${BASE}${path}`, siteName: "AJapps", type: "website" },
-    twitter: { card: "summary_large_image", title, description: desc },
+    openGraph: { title: t.text, description: desc, url: `${BASE}${path}`, siteName: "AJapps", type: "website", images: [image] },
+    twitter: { card: "summary_large_image", title: t.text, description: desc, images: [image.url] },
+  };
+}
+
+/** schema.org CollectionPage with the list of pages a hub links to. */
+export function collectionJsonLd(path: string, name: string, description: string, items: { name: string; path: string }[]): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name,
+    url: `${BASE}${path}`,
+    description: snippet(description, 300),
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: items.length,
+      itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: `${BASE}${it.path}` })),
+    },
   };
 }
 
@@ -380,7 +436,8 @@ export function calcJsonLd(href: string): object[] {
         description: snippet(o?.description ?? c.description, 300),
         applicationCategory: "EngineeringApplication",
         operatingSystem: "Any (runs in a web browser)",
-        publisher: { "@type": "Organization", name: "AJapps", url: BASE },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        publisher: { "@type": "Organization", name: "AJapps", url: BASE, logo: `${BASE}/icon-512.png` },
       },
       breadcrumbJsonLd([
         { name: "Home", path: "/" },

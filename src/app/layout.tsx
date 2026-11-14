@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,9 +17,21 @@ export const metadata: Metadata = {
     url: "https://www.ajpowerapps.com",
     siteName: "AJapps",
     type: "website",
+    images: [{ url: "/og/ajapps.png", width: 1200, height: 630, alt: "AJapps — electrical power, protection and SCADA engineering tools" }],
+  },
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon-192.png", type: "image/png", sizes: "192x192" }, { url: "/icon-512.png", type: "image/png", sizes: "512x512" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  manifest: "/manifest.webmanifest",
+  // Search engine ownership checks: set the codes as environment variables in Vercel (no code change needed).
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: ["/og/ajapps.png"],
     title: "AJapps — Electrical Power & SCADA Engineering Tools",
     description:
       "Electrical power and SCADA engineering tools, with every method explained.",
@@ -48,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
+        <Analytics />
       </body>
     </html>
   );
