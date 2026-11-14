@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { getExamplesForCalculator } from "@/lib/workedExamples";
+import { examplesForCalculator } from "@/lib/workedExamples/links";
 
 // ReportButton dispatches this on window right before/after capturing the
 // page, so every InfoPanel on the page can force itself open (so its
@@ -27,7 +27,7 @@ export function InfoPanel({ purpose, standards, capabilities, example, notes }: 
   const [open, setOpen] = useState(false);
   const priorOpen = useRef(false);
   const pathname = usePathname();
-  const relatedExamples = pathname ? getExamplesForCalculator(pathname) : [];
+  const relatedExamples = pathname ? examplesForCalculator(pathname) : [];
 
   useEffect(() => {
     const onReportMode = (e: Event) => {
@@ -68,7 +68,7 @@ export function InfoPanel({ purpose, standards, capabilities, example, notes }: 
           <p>{purpose}</p>
 
           <div>
-            <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-foreground">Standards followed</h4>
+            <h2 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-foreground">Standards followed</h2>
             <div className="flex flex-wrap gap-1.5">
               {standards.map((s) => (
                 <span key={s} className="rounded-md border border-border bg-surface-2 px-2 py-1 text-[11px] text-foreground">
@@ -79,7 +79,7 @@ export function InfoPanel({ purpose, standards, capabilities, example, notes }: 
           </div>
 
           <div>
-            <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-foreground">What it can do</h4>
+            <h2 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-foreground">What it can do</h2>
             <ul className="list-disc space-y-1 pl-5">
               {capabilities.map((c, i) => (
                 <li key={i}>{c}</li>
@@ -88,7 +88,7 @@ export function InfoPanel({ purpose, standards, capabilities, example, notes }: 
           </div>
 
           <div className="rounded-lg border border-border bg-surface-2 p-4">
-            <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-foreground">Example problem</h4>
+            <h2 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-foreground">Example problem</h2>
             <p className="mb-2">{example.problem}</p>
             <ol className="list-decimal space-y-1 pl-5">
               {example.steps.map((s, i) => (
@@ -100,9 +100,9 @@ export function InfoPanel({ purpose, standards, capabilities, example, notes }: 
 
           {relatedExamples.length > 0 && (
             <div className="rounded-lg border border-accent-2/30 bg-accent-2/5 p-4">
-              <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-foreground">
+              <h2 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-foreground">
                 Want the full step-by-step version?
-              </h4>
+              </h2>
               <ul className="space-y-1.5">
                 {relatedExamples.map((ex) => (
                   <li key={ex.slug}>

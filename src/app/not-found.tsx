@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <div className="flex flex-1 flex-col">
       <NavBar />
-      <main id="content" className="mx-auto w-full max-w-3xl px-6 py-16">
+      <div className="mx-auto w-full max-w-3xl px-6 py-16">
         <p className="text-sm font-semibold uppercase tracking-wide text-accent-2">404</p>
         <h1 className="mt-2 text-2xl font-semibold text-foreground sm:text-3xl">This page does not exist</h1>
         <p className="mt-3 text-muted">
@@ -33,7 +33,7 @@ export default function NotFound() {
           <Link href="/examples" className="text-accent-2 hover:underline">Worked examples</Link> ·{" "}
           <Link href="/" className="text-accent-2 hover:underline">Home</Link>
         </p>
-      </main>
+      </div>
     </div>
   );
 }

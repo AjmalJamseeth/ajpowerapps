@@ -17,7 +17,7 @@ export default function PremiumSection({
   return (
     <div className="relative rounded-xl border border-border bg-surface p-6">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="text-base font-semibold text-foreground">{title}</h3>
+        <h2 className="text-base font-semibold text-foreground">{title}</h2>
         <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
           Advanced
         </span>

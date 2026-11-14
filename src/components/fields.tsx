@@ -61,6 +61,7 @@ export function NumberField({
   /** the value must be greater than zero (a divisor or a physical size) */
   positive?: boolean;
 }) {
+  const fid = useId();
   const conv = unit ? UNIT_ALTS[unit] : undefined;
   const useAlt = useAltUnit(unit) && !!conv;
   const show = (v: number) => (useAlt && conv ? roundDisplay(conv.toAlt(v)) : v);
@@ -75,13 +76,14 @@ export function NumberField({
     : null;
   return (
     <div>
-      <label className="flex items-center text-xs font-medium text-muted">
+      <label htmlFor={fid} className="flex items-center text-xs font-medium text-muted">
         {label}
         {hint && <span className="ml-1 text-muted/60">({hint})</span>}
         <Tip text={tip} />
       </label>
       <div className="mt-1.5 flex items-center rounded-md border border-border bg-surface-2 focus-within:border-accent-2">
         <input
+          id={fid}
           type="number"
           value={value == null ? "" : show(value)}
           onChange={(e) => {
@@ -93,6 +95,7 @@ export function NumberField({
           step={step}
           disabled={disabled}
           aria-invalid={problem ? true : undefined}
+          aria-describedby={problem ? `${fid}-err` : undefined}
           className="w-full rounded-md bg-transparent px-3 py-2 text-sm text-foreground outline-none disabled:cursor-not-allowed"
         />
         {unit && conv ? (
@@ -108,7 +111,7 @@ export function NumberField({
           unit && <span className="pr-3 text-xs text-muted">{unit}</span>
         )}
       </div>
-      {problem && <p role="alert" className="mt-1 text-xs text-fail">{problem}</p>}
+      {problem && <p id={`${fid}-err`} role="alert" className="mt-1 text-xs text-fail">{problem}</p>}
     </div>
   );
 }
@@ -130,14 +133,16 @@ export function SelectField<T extends string | number>({
   options: { value: T; label: string }[];
   disabled?: boolean;
 }) {
+  const fid = useId();
   return (
     <div>
-      <label className="flex items-center text-xs font-medium text-muted">
+      <label htmlFor={fid} className="flex items-center text-xs font-medium text-muted">
         {label}
         {hint && <span className="ml-1 text-muted/60">({hint})</span>}
         <Tip text={tip} />
       </label>
       <select
+          id={fid}
         value={String(value)}
         onChange={(e) => {
           const raw = e.target.value;
@@ -170,13 +175,15 @@ export function TextField({
   onChange: (v: string) => void;
   placeholder?: string;
 }) {
+  const fid = useId();
   return (
     <div>
-      <label className="flex items-center text-xs font-medium text-muted">
+      <label htmlFor={fid} className="flex items-center text-xs font-medium text-muted">
         {label}
         <Tip text={tip} />
       </label>
       <input
+          id={fid}
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -221,7 +228,7 @@ export function Section({ title, children, badge }: { title: string; children: R
   return (
     <div className="rounded-xl border border-border bg-surface p-6">
       <div className="flex items-center gap-2">
-        <h3 className="text-base font-semibold text-foreground">{title}</h3>
+        <h2 className="text-base font-semibold text-foreground">{title}</h2>
         {badge}
       </div>
       <div className="mt-4 grid grid-cols-2 gap-4">{children}</div>
@@ -233,7 +240,7 @@ export function ResultCard({ title, badge, children }: { title: string; badge?: 
   return (
     <div className="rounded-xl border border-border bg-surface p-6">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="text-base font-semibold text-foreground">{title}</h3>
+        <h2 className="text-base font-semibold text-foreground">{title}</h2>
         {badge}
       </div>
       <div className="mt-4 space-y-2 text-sm">{children}</div>
@@ -265,7 +272,7 @@ export function CheckRow({ label, value, pass }: { label: string; value: ReactNo
 export function EmptyResult({ message }: { message: string }) {
   return (
     <div className="rounded-xl border border-border bg-surface p-6">
-      <h3 className="text-base font-semibold text-foreground">Results</h3>
+      <h2 className="text-base font-semibold text-foreground">Results</h2>
       <div className="mt-4 rounded-lg border border-border bg-surface-2 p-4 text-sm text-muted">{message}</div>
     </div>
   );

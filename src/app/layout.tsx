@@ -60,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        {children}
+        <main className="flex min-h-full flex-1 flex-col">{children}</main>
         <Analytics />
       </body>
     </html>

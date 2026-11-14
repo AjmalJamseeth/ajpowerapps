@@ -66,6 +66,7 @@ import { calcFibreBudget, DEFAULT_FIBRE_BUDGET_INPUT, XCVRS, FIBRES, COMPONENT_L
 import { checkRegister, parseRegister, SAMPLE_REGISTER } from "../src/lib/ipregister";
 import { CALC_ARTICLES } from "../src/lib/calcArticles";
 import { WORKED_EXAMPLES } from "../src/lib/workedExamples";
+import { EXAMPLE_LINKS } from "../src/lib/workedExamples/links";
 import { REFERENCE_TABLES, airDensity } from "../src/lib/referenceTables";
 import { encodeShare, decodeShare } from "../src/lib/shareState";
 import { UNIT_ALTS } from "../src/lib/unitPrefs";
@@ -3022,6 +3023,11 @@ section("Worked examples (November 2026)");
   section("Site search index");
   const idx = buildSearchIndex();
   assertTrue("Search index covers every calculator, guide and worked example", idx.filter((i) => i.kind === "Calculator").length >= 87 && idx.filter((i) => i.kind === "Guide").length === 14 && idx.filter((i) => i.kind === "Worked example").length === WORKED_EXAMPLES.length);
+}
+
+{
+  section("Worked-example link list (small client-side copy)");
+  assertTrue("links.ts matches the worked examples (run npx tsx scripts/gen-example-links.ts after changes)", JSON.stringify(EXAMPLE_LINKS) === JSON.stringify(WORKED_EXAMPLES.map((e) => ({ slug: e.slug, title: e.title, calculatorHref: e.calculatorHref }))));
 }
 
 section("Published figures");

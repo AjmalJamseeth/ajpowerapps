@@ -12,6 +12,10 @@ import { TOTAL_EXAMPLES } from "@/lib/workedExamples";
 
 export default function NavBar() {
   return (
+    <>
+    <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-background">
+      Skip to content
+    </a>
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur relative">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" aria-label="AJapps home" className="flex items-center gap-2">
@@ -149,5 +153,7 @@ export default function NavBar() {
         </div>
       </div>
     </header>
+    <div id="content" tabIndex={-1} className="outline-none" />
+    </>
   );
 }
