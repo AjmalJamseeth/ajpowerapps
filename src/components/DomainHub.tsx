@@ -32,8 +32,8 @@ export function DomainHub({ id }: { id: DomainId }) {
           <p className="mt-3 max-w-3xl text-sm text-muted">{d.intro}</p>
           <div className="mt-7 max-w-2xl"><SiteSearch items={search} /></div>
           <div className="mt-6 grid max-w-2xl grid-cols-3 gap-3">
-            {[["Tools", String(liveCount(id))], ["Categories", String(groups.length)], ["Suites", String(suites.length)]].map(([l, v]) => (
-              <div key={l} className="rounded-lg border border-border bg-surface/60 p-3"><div className="text-xs text-muted">{l}</div><div className="mt-1 text-lg font-semibold text-foreground">{v}</div></div>
+            {[["Tools", String(liveCount(id)), `/calculators#${id}`], ["Categories", String(groups.length), "#categories"], ["Suites", String(suites.length), "/suites"]].map(([l, v, h]) => (
+              <Link key={l} href={h} className="rounded-lg border border-border bg-surface/60 p-3 transition-colors hover:border-accent-2/60"><div className="text-xs text-muted">{l} →</div><div className="mt-1 text-lg font-semibold text-foreground">{v}</div></Link>
             ))}
           </div>
           <p className="mt-6 text-sm text-muted">Looking for {other.title.toLowerCase()}? <Link href={other.href} className={`font-semibold ${id === "electrical" ? "text-accent-2" : "text-accent"} hover:underline`}>Go to the {other.short} section →</Link></p>
@@ -58,7 +58,7 @@ export function DomainHub({ id }: { id: DomainId }) {
         </section>
       )}
 
-      <section className="mx-auto w-full max-w-6xl px-6 py-14">
+      <section id="categories" className="mx-auto w-full max-w-6xl scroll-mt-24 px-6 py-14">
         <h2 className="text-2xl font-semibold text-foreground">{d.short} categories</h2>
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           {groups.map((g) => {

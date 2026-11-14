@@ -34,7 +34,7 @@ export default function NavBar() {
                   {d.id === "electrical" ? "Electrical" : "SCADA & Automation"}
                   <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
-                <div className="invisible absolute left-1/2 top-full z-50 mt-2 w-[620px] -translate-x-1/2 rounded-xl border border-border bg-surface p-4 opacity-0 shadow-xl transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div className="nav-menu invisible absolute left-1/2 top-full z-50 mt-2 before:absolute before:-top-2 before:left-0 before:right-0 before:h-2 before:content-[''] w-[620px] -translate-x-1/2 rounded-xl border border-border bg-surface p-4 opacity-0 shadow-xl transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <div className={`mb-2 px-2 text-xs font-semibold uppercase tracking-wide ${tone}`}>{d.title}</div>
                   <div className="grid grid-cols-2 gap-x-6 gap-y-0.5">
                     {groupsOf(d.id).map((g) => {
@@ -49,7 +49,7 @@ export default function NavBar() {
                   </div>
                   {suitesOf(d.id).length > 0 && (
                     <div className="mt-2 border-t border-border pt-2">
-                      <div className="px-2 pb-1 text-xs text-muted">Engineering suites</div>
+                      <Link href="/suites" className="block rounded-md px-2 pb-1 text-xs text-muted transition-colors hover:text-foreground">Engineering suites →</Link>
                       <div className="grid grid-cols-2 gap-x-6">
                         {suitesOf(d.id).map((s) => (
                           <Link key={s.href} href={s.href} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted transition-colors hover:bg-surface-2 hover:text-foreground">
@@ -61,7 +61,7 @@ export default function NavBar() {
                     </div>
                   )}
                   <div className="mt-2 border-t border-border pt-2">
-                    <Link href={d.href} className={`block rounded-md px-2 py-2 text-sm font-semibold ${tone} transition-colors hover:bg-surface-2`}>
+                    <Link href={`/calculators#${d.id}`} className={`block rounded-md px-2 py-2 text-sm font-semibold ${tone} transition-colors hover:bg-surface-2`}>
                       {d.title}: all {liveCount(d.id)} tools →
                     </Link>
                   </div>
@@ -77,7 +77,7 @@ export default function NavBar() {
               Resources
               <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-            <div className="invisible absolute left-1/2 top-full z-50 mt-2 w-64 -translate-x-1/2 rounded-xl border border-border bg-surface p-2 opacity-0 shadow-xl transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <div className="nav-menu invisible absolute left-1/2 top-full z-50 mt-2 before:absolute before:-top-2 before:left-0 before:right-0 before:h-2 before:content-[''] w-64 -translate-x-1/2 rounded-xl border border-border bg-surface p-2 opacity-0 shadow-xl transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               <Link
                 href="/suites"
                 className="flex items-start gap-2.5 rounded-md px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
