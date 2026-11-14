@@ -59,7 +59,7 @@ export const POWERQUALITY_EXAMPLES: WorkedExample[] = [
       { check: "Required compensation at 415 V", requirement: "n/a (this is the sizing result)", actual: "276.6 kVAr (≈311 kVAr nameplate at 440 V)", pass: true },
       { check: "Line current after correction", requirement: "n/a (informational)", actual: "732.2 A, down from 927.5 A", pass: true },
     ],
-    finalAnswer: "A delta-connected capacitor bank delivering 276.6 kVAr at 415 V (about 311 kVAr nameplate at 440 V) raises this load's power factor from 0.75 to 0.95, cutting line current by 21.1% (927.5 A -> 732.2 A) and freeing up 140.4 kVA of apparent-power headroom on the same supply.",
+    finalAnswer: "A delta-connected capacitor bank delivering 276.6 kVAr at 415 V (about 311 kVAr nameplate at 440 V) raises this load's power factor from 0.75 to 0.95, cutting line current by 21.1% (927.5 A -> 732.2 A) and releasing 140.4 kVA of apparent-power headroom on the same supply.",
     keyInsight: "Power factor correction reduces current and apparent power without changing the actual real power (kW) the load consumes — the load still does the same 500 kW of work, but the supply, transformer and cables no longer have to carry the extra reactive current that was previously going back and forth to support that load's magnetizing/reactive needs.",
     faqs: [
       {

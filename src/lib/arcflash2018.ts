@@ -89,7 +89,7 @@ const T7: Record<"Typical" | "Shallow", Record<"VCB" | "VCBB" | "HCB", number[]>
 // ============================================================================
 
 export const ELECTRODE_CONFIG_INFO: { value: ElectrodeConfig; label: string; hint: string }[] = [
-  { value: "VCB", label: "VCB — vertical electrodes in a metal box (enclosure)", hint: "Typical switchgear, MCC and panelboard bus: vertical conductors terminating in an insulating barrier-free box. The usual worst-case choice." },
+  { value: "VCB", label: "VCB — vertical electrodes in a metal box (enclosure)", hint: "Typical switchgear, MCC and panelboard bus: vertical conductors terminating in an insulating box without a barrier. The usual worst-case choice." },
   { value: "VCBB", label: "VCBB — vertical electrodes, insulating barrier, in a box", hint: "Vertical conductors ending at an insulating barrier (e.g. breaker stabs, molded-case terminals)." },
   { value: "HCB", label: "HCB — horizontal electrodes in a box", hint: "Horizontal conductors in a box (e.g. horizontal bus, some switchboards and cable compartments)." },
   { value: "VOA", label: "VOA — vertical electrodes in open air", hint: "Vertical conductors with no enclosure (open busbars, overhead/outdoor)." },

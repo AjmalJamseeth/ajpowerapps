@@ -1,5 +1,5 @@
 // Cable Tray Ventilation Calculator — open-area (perforation) ratio of a
-// cable tray, as a quick screening indicator of how freely a ventilated/
+// cable tray, as a quick screening indicator of how well a ventilated/
 // perforated tray can dissipate heat compared to a fully solid-bottom
 // tray. Ladder tray is effectively ~100% open at the bottom; perforated
 // trough tray is typically in the 15-40% range depending on hole

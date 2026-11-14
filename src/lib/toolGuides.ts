@@ -5,6 +5,10 @@
 // it blindly. Statements here must match what the tool actually does; the
 // regression suite checks every guide is complete.
 
+import { ELECTRICAL_GUIDES_1 } from "./toolGuidesElectrical1";
+import { ELECTRICAL_GUIDES_2 } from "./toolGuidesElectrical2";
+import { ELECTRICAL_GUIDES_3 } from "./toolGuidesElectrical3";
+
 export interface ToolGuide {
   /** One or two sentences: what the tool is. */
   what: string;
@@ -1718,4 +1722,7 @@ export const TOOL_GUIDES: Record<string, ToolGuide> = {
       "The tool reads the meter's values; it cannot correct for wrong CT/VT ratios or a meter set to the wrong integration period.",
     ],
   },
+  ...ELECTRICAL_GUIDES_1,
+  ...ELECTRICAL_GUIDES_2,
+  ...ELECTRICAL_GUIDES_3,
 };

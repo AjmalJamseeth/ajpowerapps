@@ -41,8 +41,7 @@ export default function HarmonicAnalysisPage() {
         <p className="mt-2 max-w-2xl text-muted">
           IEEE 519-2014 Table 1 (voltage) &amp; Table 2 (current, TDD-referenced
           to max demand load current I<sub>L</sub>) distortion limit checks.
-          Full per-order breakdown table and K-factor estimate are advanced
-          features.
+          Full per-order breakdown table and K-factor estimate are included.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">

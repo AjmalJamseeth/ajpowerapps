@@ -28,7 +28,7 @@ export default function CableTrayVentilationPage() {
         </h1>
         <p className="mt-2 max-w-2xl text-muted">
           Open-area (perforation) ratio of a cable tray over a given
-          length — a quick screening indicator of how freely a ventilated
+          length — a quick screening indicator of how well a ventilated
           tray can dissipate heat compared to a solid-bottom tray.
         </p>
 
@@ -39,7 +39,7 @@ export default function CableTrayVentilationPage() {
 
         <div className="mt-6">
           <InfoPanel
-            purpose="Computes the open (perforated) area of a cable tray as a percentage of its total plan area over a given length — a simple screening indicator used alongside cable ampacity/fill checks to gauge how freely a ventilated or perforated tray can dissipate heat compared to a fully solid-bottom tray. Ladder tray is effectively ~100% open; perforated trough tray is typically 15-40% depending on the hole pattern; solid-bottom tray is 0%."
+            purpose="Computes the open (perforated) area of a cable tray as a percentage of its total plan area over a given length — a simple screening indicator used alongside cable ampacity/fill checks to gauge how well a ventilated or perforated tray can dissipate heat compared to a fully solid-bottom tray. Ladder tray is effectively ~100% open; perforated trough tray is typically 15-40% depending on the hole pattern; solid-bottom tray is 0%."
             standards={["Open-area ratio = open (perforated) area / (tray width × length) — a general screening metric, not a normative code table"]}
             capabilities={[
               "Ventilation (open-area) ratio from tray width, assessed length, and total open/perforated area.",

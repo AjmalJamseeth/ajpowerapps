@@ -177,7 +177,7 @@ export default function CableSizingPage() {
               <SelectField<SpacingType>
                 label="Cable spacing"
                 hint="methods E/F only"
-                tip={"Only applies to installation methods E and F (free-air/trefoil). Cables with a gap between them shed heat far better than cables touching."} value={input.spacing}
+                tip={"Only applies to installation methods E and F (in-air/trefoil). Cables with a gap between them shed heat far better than cables touching."} value={input.spacing}
                 onChange={(v) => update({ spacing: v })}
                 options={[
                   { value: "touching", label: "Touching / Trefoil" },

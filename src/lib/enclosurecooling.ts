@@ -9,7 +9,7 @@
 // V(m³/h) = 3.1 x Ploss(W) / deltaT(K). Designed from scratch; no
 // equivalent module in the source app.
 
-export type MountingType = "free-standing" | "wall-mount";
+export type MountingType = "floor-standing" | "wall-mount";
 
 export interface EnclosureCoolingInput {
   heightMm: number | null;
@@ -26,7 +26,7 @@ export const DEFAULT_ENCLOSURE_COOLING_INPUT: EnclosureCoolingInput = {
   heightMm: 2000,
   widthMm: 800,
   depthMm: 600,
-  mounting: "free-standing",
+  mounting: "floor-standing",
   internalLossesW: 600,
   ambientTempC: 35,
   maxInternalTempC: 45,
@@ -43,13 +43,13 @@ export interface EnclosureCoolingResult {
 
 function effectiveSurfaceAreaM2(heightM: number, widthM: number, depthM: number, mounting: MountingType): number {
   // Standard simplified enclosure heat-dissipation area convention: count
-  // the top, front/back, and both sides; a free-standing enclosure also
+  // the top, front/back, and both sides; a floor-standing enclosure also
   // counts the "back" face (vs. a wall-mounted one, whose rear face is
   // against the wall and doesn't dissipate).
   const top = widthM * depthM;
   const sides = 2 * (heightM * depthM);
   const front = heightM * widthM;
-  const back = mounting === "free-standing" ? heightM * widthM : 0;
+  const back = mounting === "floor-standing" ? heightM * widthM : 0;
   return top + sides + front + back;
 }
 

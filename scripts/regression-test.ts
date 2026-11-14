@@ -1068,7 +1068,7 @@ section("Heat Tracing Circuit Sizing");
 section("Panel/MCC Enclosure Heat Dissipation & Ventilation");
 {
   const r = calcEnclosureCooling(DEFAULT_ENCLOSURE_COOLING_INPUT);
-  assertClose("Effective area (free-standing) = 6.08 m²", r.effectiveAreaM2, 6.08, 0.5);
+  assertClose("Effective area (floor-standing) = 6.08 m²", r.effectiveAreaM2, 6.08, 0.5);
   assertClose("Natural convection capacity = 5.5×6.08×10 = 334.4W", r.naturalConvectionCapacityW, 334.4, 0.5);
   assertTrue("334.4W capacity inadequate vs 600W losses", r.naturalConvectionAdequate === false);
   assertClose("Required fan airflow = 3.1×600/10 = 186 m³/h", r.requiredFanAirflowM3h, 186, 0.5);

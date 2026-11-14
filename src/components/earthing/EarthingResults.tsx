@@ -82,8 +82,7 @@ export default function EarthingResults({ result }: { result: EarthingResult }) 
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             <span>
               Mesh voltage (Em), step voltage (Es), and the pass/fail safety
-              verdict against IEEE 80 tolerable limits are an advanced
-              feature.
+              verdict against IEEE 80 tolerable limits are included.
             </span>
           </div>
         </div>

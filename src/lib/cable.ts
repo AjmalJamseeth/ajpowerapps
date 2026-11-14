@@ -67,8 +67,8 @@ export const INSTALL_METHODS: { value: InstallMethod; label: string }[] = [
   { value: "B2", label: "B2 — Multicore cable in conduit on wall" },
   { value: "C", label: "C — Single/multicore clipped direct" },
   { value: "D1", label: "D1 — Multicore in duct in ground" },
-  { value: "E", label: "E — Multicore in free air" },
-  { value: "F", label: "F — Single-core touching, in free air (trefoil)" },
+  { value: "E", label: "E — Multicore in open air" },
+  { value: "F", label: "F — Single-core touching, in open air (trefoil)" },
 ];
 
 // Base current-carrying capacity (A) at 30°C ambient (20°C ground for D1),

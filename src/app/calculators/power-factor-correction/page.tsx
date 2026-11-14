@@ -29,8 +29,7 @@ export default function PfcPage() {
         <p className="mt-2 max-w-2xl text-muted">
           IEC 60831 capacitor bank sizing — reactive compensation, capacitance
           and the resulting current/kVA reduction. Harmonic resonance,
-          detuning reactor sizing and energy-savings analysis are advanced
-          features.
+          detuning reactor sizing and energy-savings analysis are included.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">

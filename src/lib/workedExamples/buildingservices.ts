@@ -264,7 +264,7 @@ export const BUILDINGSERVICES_EXAMPLES: WorkedExample[] = [
       },
       {
         q: "What kinds of measures typically move a data center from 'moderate' toward 'efficient'?",
-        a: "Common levers include raising chilled-water or supply-air temperatures to reduce cooling energy, using free/economizer cooling during favorable outdoor conditions, improving UPS and power-distribution efficiency, and better hot-aisle/cold-aisle containment to reduce the fan and cooling energy needed per unit of IT load — all of which reduce the 'overhead' energy in the numerator without touching the IT equipment energy in the denominator.",
+        a: "Common levers include raising chilled-water or supply-air temperatures to reduce cooling energy, using economizer cooling during favorable outdoor conditions, improving UPS and power-distribution efficiency, and better hot-aisle/cold-aisle containment to reduce the fan and cooling energy needed per unit of IT load — all of which reduce the 'overhead' energy in the numerator without touching the IT equipment energy in the denominator.",
       },
     ],
   },
@@ -417,12 +417,12 @@ export const BUILDINGSERVICES_EXAMPLES: WorkedExample[] = [
     calculatorHref: "/calculators/enclosure-cooling",
     calculatorName: "Panel/MCC Enclosure Cooling",
     title: "Worked Example: A 600 W Enclosure Where Natural Convection Alone Isn't Enough",
-    dek: "A standard free-standing MCC enclosure with 600 W of internal losses — checked against its own natural-convection dissipating capacity, which turns out to fall well short, forcing a forced-air fan sizing calculation.",
+    dek: "A standard floor-standing MCC enclosure with 600 W of internal losses — checked against its own natural-convection dissipating capacity, which turns out to fall well short, forcing a forced-air fan sizing calculation.",
     standard: "IEC 60890-derived enclosure heat-rise method",
     incidentBased: false,
     readTime: "9 min read",
     scenario: [
-      { label: "Enclosure dimensions", value: "2000 mm (H) x 800 mm (W) x 600 mm (D), free-standing" },
+      { label: "Enclosure dimensions", value: "2000 mm (H) x 800 mm (W) x 600 mm (D), floor-standing" },
       { label: "Internal component losses", value: "600 W" },
       { label: "Ambient temperature", value: "35°C" },
       { label: "Maximum allowable internal temperature", value: "45°C" },
@@ -431,7 +431,7 @@ export const BUILDINGSERVICES_EXAMPLES: WorkedExample[] = [
     steps: [
       {
         title: "Compute the enclosure's effective dissipating surface area",
-        body: "A free-standing enclosure counts its top, both sides, front, and back (a wall-mounted enclosure would exclude the back face, which sits against the wall).",
+        body: "A floor-standing enclosure counts its top, both sides, front, and back (a wall-mounted enclosure would exclude the back face, which sits against the wall).",
         equation: "Area = top + sides + front + back = (W x D) + 2(H x D) + (H x W) + (H x W)",
         substitution: "(0.8x0.6) + 2(2x0.6) + (2x0.8) + (2x0.8) = 0.48 + 2.4 + 1.6 + 1.6",
         result: "effectiveAreaM2 = 6.08 m²",
@@ -471,8 +471,8 @@ export const BUILDINGSERVICES_EXAMPLES: WorkedExample[] = [
         a: "A larger enclosure (more surface area), a higher-emissivity painted finish instead of bare metal (it radiates more heat at the same surface temperature, so check the coefficient used for the finish)), relocating or upgrading components to reduce total internal losses, or active air conditioning for enclosures in high-ambient or dust/moisture-sensitive environments where simple filtered forced-air ventilation isn't appropriate — the right choice depends on the ambient environment and how much of a shortfall needs to be covered.",
       },
       {
-        q: "Why does a wall-mounted enclosure have less dissipating area than an identical free-standing one?",
-        a: "A wall-mounted enclosure's rear face sits directly against the wall it's mounted to, blocking airflow and convective heat transfer from that face entirely — the calculator excludes the back face from the effective area for wall-mounted units, which means a wall-mounted enclosure of identical dimensions has meaningfully less natural-convection capacity than a free-standing one and may need a fan sooner for the same internal losses.",
+        q: "Why does a wall-mounted enclosure have less dissipating area than an identical floor-standing one?",
+        a: "A wall-mounted enclosure's rear face sits directly against the wall it's mounted to, blocking airflow and convective heat transfer from that face entirely — the calculator excludes the back face from the effective area for wall-mounted units, which means a wall-mounted enclosure of identical dimensions has meaningfully less natural-convection capacity than a floor-standing one and may need a fan sooner for the same internal losses.",
       },
     ],
   },

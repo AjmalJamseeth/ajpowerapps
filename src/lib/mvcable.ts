@@ -5,7 +5,7 @@
 // which cross-checks against CIGRE Technical Brochure 880.
 //
 // v1 scope (matches the source app): single-core, unarmoured, XLPE-insulated
-// cable, buried (duct or direct). Free-air installation and armoured cables
+// cable, buried (duct or direct). In-air installation and armoured cables
 // (with their circulating/eddy current losses) are not yet supported.
 //
 // No advanced gating — this calculator is fully free in the source app

@@ -38,13 +38,13 @@ export default function EnclosureCoolingPage() {
             purpose="Checks whether an electrical enclosure (panel, MCC, switchgear cubicle) can shed its installed components' heat losses by natural convection alone while staying within the maximum internal temperature rating, and — if not — sizes the forced-air fan flow needed to do so."
             standards={["IEC 60890-derived enclosure heat-rise method, as widely published by enclosure/cooling manufacturers (e.g. nVent Hoffman, Rittal, Pfannenberg application notes)"]}
             capabilities={[
-              "Effective dissipating surface area from enclosure dimensions and mounting type (free-standing counts the rear face; wall-mount doesn't).",
+              "Effective dissipating surface area from enclosure dimensions and mounting type (floor-standing counts the rear face; wall-mount doesn't).",
               "Natural-convection heat dissipation capacity at the allowable temperature rise, using a user-adjustable convection coefficient (≈5.5 W/(m²·K) bare steel, ≈6-7 painted).",
               "Pass/fail check of natural convection against the installed heat losses.",
               "Forced-air fan flow sizing (m³/h) if natural convection alone isn't enough.",
             ]}
             example={{
-              problem: "2000×800×600mm free-standing enclosure, 600W internal losses, 35°C ambient, 45°C max internal temperature, k=5.5 W/(m²·K).",
+              problem: "2000×800×600mm floor-standing enclosure, 600W internal losses, 35°C ambient, 45°C max internal temperature, k=5.5 W/(m²·K).",
               steps: [
                 "Effective area = top (0.8×0.6) + 2 sides (2×(2×0.6)) + front (2×0.8) + back (2×0.8) = 0.48+2.4+1.6+1.6 = 6.08 m².",
                 "Allowable ΔT = 45−35 = 10°C.",
@@ -65,11 +65,11 @@ export default function EnclosureCoolingPage() {
               <NumberField label="Depth" unit="mm" value={input.depthMm} onChange={(v) => update({ depthMm: v })} min={0} />
               <SelectField<MountingType>
                 label="Mounting"
-                tip="Free-standing enclosures dissipate through the rear face too; wall-mounted enclosures don't, since the rear is against the wall."
+                tip="Floor-standing enclosures dissipate through the rear face too; wall-mounted enclosures don't, since the rear is against the wall."
                 value={input.mounting}
                 onChange={(v) => update({ mounting: v })}
                 options={[
-                  { value: "free-standing", label: "Free-standing" },
+                  { value: "floor-standing", label: "Floor-standing" },
                   { value: "wall-mount", label: "Wall-mounted" },
                 ]}
               />

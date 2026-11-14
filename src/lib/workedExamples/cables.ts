@@ -193,7 +193,7 @@ export const CABLES_EXAMPLES: WorkedExample[] = [
     faqs: [
       {
         q: "Why does the maximum fill percentage change with conductor count?",
-        a: "NEC Chapter 9 Table 1 allows 53% for a single conductor, 31% for exactly two and 40% for three or more — so the limit is not simply lower as the count rises. Two conductors get the lowest figure because two round cables lying side by side are the most likely to wedge across the conduit diameter in a bend; with three or more they nest together more easily. The limits reflect the free space needed to pull conductors in without excessive friction or jamming.",
+        a: "NEC Chapter 9 Table 1 allows 53% for a single conductor, 31% for exactly two and 40% for three or more — so the limit is not simply lower as the count rises. Two conductors get the lowest figure because two round cables lying side by side are the most likely to wedge across the conduit diameter in a bend; with three or more they nest together more easily. The limits reflect the clear space needed to pull conductors in without excessive friction or jamming.",
       },
       {
         q: "Does this account for conductor jamming, not just area?",
