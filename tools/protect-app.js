@@ -6,6 +6,9 @@
 const fs=require('fs'); const JO=require('javascript-obfuscator'); const crypto=require('crypto');
 const [src,out,lock,app='APP']=process.argv.slice(2);
 let html=fs.readFileSync(src,'utf8');
+// Refuse to publish raw escape codes in visible text (they show as "\u03a9" instead of the symbol).
+{const visible=html.replace(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>/gi,'');const bad=visible.match(/[^<>]{0,40}\\u[0-9a-fA-F]{4}/g);
+ if(bad){console.error('Visible text contains '+bad.length+' raw \\uXXXX escape(s), e.g. '+JSON.stringify(bad.slice(0,3))+'. Replace them with the real characters in the source.');process.exit(2);}}
 const wm='AJPA-'+app.toUpperCase()+'-'+crypto.createHash('sha256').update(html).digest('hex').slice(0,16).toUpperCase();
 const isLib=(attrs,body)=>/^\s*\/\*\s*=+\s*SheetJS/.test(body)||/type="(?!text\/javascript)[^"]*"/i.test(attrs)||/@licstart/.test(body.slice(0,800))||/^\s*\/\*\s*PDF\.js/.test(body);
 const guard = lock==='lock' ? `(function(){var h=String(location.hostname||'').toLowerCase();if(!(h==='ajpowerapps.com'||/\\.ajpowerapps\\.com$/.test(h))){try{if(!window.__AJ_BLOCKED__){window.__AJ_BLOCKED__=1;document.documentElement.innerHTML='<body style="background:#0b1020"><div style="font:16px system-ui,sans-serif;padding:48px;max-width:640px;margin:auto;color:#ddd"><h2>This application runs only on ajpowerapps.com</h2><p>This copy is not authorised. Open the official version at <a style="color:#22d3ee" href="https://www.ajpowerapps.com/">www.ajpowerapps.com</a>.</p><p style="opacity:.6;font-size:12px">&copy; 2026 Ajmal Jamseeth, AJapps. All rights reserved.</p></div></body>';}}catch(e){}throw new Error('Unauthorised host');}})();\n` : '';

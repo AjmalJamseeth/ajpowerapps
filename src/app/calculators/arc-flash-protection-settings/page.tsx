@@ -122,7 +122,7 @@ export default function ProtectionSettingsPage() {
   const openProject = async (file: File) => {
     try {
       const data: unknown = JSON.parse(await file.text());
-      if (!isSuiteProject(data)) throw new Error("This does not look like a PCW-PRO project file (formatVersion 1).");
+      if (!isSuiteProject(data)) throw new Error("This does not look like a Protection Coordination Suite project file (formatVersion 1).");
       const imp = suiteToRelays(data);
       if (imp.relays.length === 0) throw new Error(imp.notes[0] ?? "No devices to import.");
       setIncoming({ at: new Date().toISOString(), projectName: data.projectName ?? file.name, relays: imp.relays, skipped: imp.skipped, notes: imp.notes });
@@ -280,7 +280,7 @@ export default function ProtectionSettingsPage() {
             className="w-56 rounded-md border border-border bg-surface-2 px-3 py-1.5 text-sm text-foreground focus:border-accent-2 focus:outline-none"
           />
           <label className="cursor-pointer rounded-md border border-border px-4 py-1.5 text-sm text-foreground hover:border-accent-2/60">
-            Open a PCW-PRO project…
+            Open a Protection Coordination Suite project…
             <input
               type="file"
               accept=".json,application/json"
@@ -293,7 +293,7 @@ export default function ProtectionSettingsPage() {
             />
           </label>
           <button type="button" onClick={exportProject} className="rounded-md border border-border px-4 py-1.5 text-sm text-foreground hover:border-accent-2/60">
-            Download as a PCW-PRO project
+            Download as a Protection Coordination Suite project
           </button>
           <span className="text-xs text-muted">Opens in the Protection Coordination Suite too. Devices, grading links and maximum fault levels are included.</span>
           {fileMsg && <span className="w-full text-sm text-fail">{fileMsg}</span>}
