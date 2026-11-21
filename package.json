@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/indexnow.mjs --changed",
     "start": "next start",
     "lint": "eslint",
     "test": "tsx scripts/regression-test.ts",
-    "seo:dates": "node scripts/seo-dates.mjs"
+    "seo:dates": "node scripts/seo-dates.mjs",
+    "indexnow:all": "node scripts/indexnow.mjs --all",
+    "indexnow:changed": "node scripts/indexnow.mjs --changed --dry-run"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
