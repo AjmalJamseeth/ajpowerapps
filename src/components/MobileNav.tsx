@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { Menu, X, GraduationCap, BookOpen, LayoutGrid, AppWindow } from "lucide-react";
 import { FeedbackButton } from "@/components/FeedbackButton";
 

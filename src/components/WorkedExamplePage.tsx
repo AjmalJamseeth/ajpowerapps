@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import NavBar from "@/components/NavBar";
 import type { WorkedExample } from "@/lib/workedExamples/types";
 import { CALCULATOR_GROUPS } from "@/lib/calculatorCatalog";

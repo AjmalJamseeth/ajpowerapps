@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { BUILD_LABEL } from "@/lib/buildInfo";
 import NavBar from "@/components/NavBar";
 import { JsonLd } from "@/components/JsonLd";

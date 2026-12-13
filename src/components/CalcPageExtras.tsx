@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { DOMAINS, domainOfGroup } from "@/lib/domains";
 import { BUILD_LABEL } from "@/lib/buildInfo";
 import { categoryHref } from "@/lib/categories";

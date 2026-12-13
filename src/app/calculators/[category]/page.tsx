@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
 import NavBar from "@/components/NavBar";
 import { DOMAINS, domainOfGroup } from "@/lib/domains";

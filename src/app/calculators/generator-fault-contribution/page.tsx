@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { useShareableInput } from "@/lib/shareState";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import NavBar from "@/components/NavBar";
 import { InfoPanel } from "@/components/InfoPanel";
 import { ReportButton } from "@/components/ReportButton";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import NavBar from "@/components/NavBar";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionJsonLd } from "@/lib/seo";

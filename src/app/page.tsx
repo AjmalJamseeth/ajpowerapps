@@ -1,5 +1,5 @@
 import { TOTAL_EXAMPLES } from "@/lib/workedExamples";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { AUTOMATED_CHECKS } from "@/lib/siteFacts";
 import SiteSearch from "@/components/SiteSearch";
 import { buildSearchIndex } from "@/lib/searchIndex";
