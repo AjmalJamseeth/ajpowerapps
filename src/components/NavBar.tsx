@@ -5,7 +5,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { MobileNav } from "@/components/MobileNav";
 import { DOMAIN_LIST, groupsOf, suitesOf, liveCount } from "@/lib/domains";
 import { GROUP_ICONS } from "@/components/groupIcons";
-import { ChevronDown, GraduationCap, BookOpen, LayoutGrid, Search, AppWindow } from "lucide-react";
+import { ChevronDown, GraduationCap, BookOpen, LayoutGrid, Search, AppWindow, Scale } from "lucide-react";
 import { TOTAL_GUIDES } from "@/lib/guides";
 import { TOTAL_EXAMPLES } from "@/lib/workedExamples";
 
@@ -96,6 +96,16 @@ export default function NavBar() {
                 <span>
                   <span className="block font-medium text-foreground">Sample files</span>
                   <span className="block text-xs text-muted">Files to try every tool with</span>
+                </span>
+              </Link>
+              <Link
+                href="/standards"
+                className="flex items-start gap-2.5 rounded-md px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+              >
+                <Scale className="mt-0.5 h-4 w-4 flex-none text-accent-2" aria-hidden="true" />
+                <span>
+                  <span className="block font-medium text-foreground">Tools by standard</span>
+                  <span className="block text-xs text-muted">IEC, IEEE, NEC, BS and EN, NFPA</span>
                 </span>
               </Link>
               <Link

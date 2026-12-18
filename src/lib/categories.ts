@@ -22,7 +22,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPage> = {
     title: "Protection & Relay Coordination Calculators",
     intro: [
       "Set and check protection: IDMT overcurrent and earth-fault relays to IEC 60255 and IEEE C37.112, grading across the full fault-current range, transformer differential slopes, breaker and fuse sizing, and the full protection coordination workbench with time-current curves.",
-      "Supporting tools cover generator synchronising checks, AFCI and GFCI requirements and surge protective device ratings.",
+      "Supporting tools read COMTRADE fault records, prepare distance protection settings and track circuit breaker wear.",
     ],
   },
   "iec-61850": {
@@ -35,10 +35,26 @@ export const CATEGORY_PAGES: Record<string, CategoryPage> = {
   },
   "scada-it": {
     slug: "scada-communications-it",
-    title: "SCADA Communications, Network & IT Tools",
+    title: "SCADA Network & Connectivity Tools",
     intro: [
-      "Tools for the network, Windows and protocol questions SCADA engineers meet every day — written so that an engineer without an IT background can diagnose the common problems and escalate the rest with evidence.",
-      "Start with the Troubleshooting & Escalation Assistant, read command outputs with the Command Output Explainer, look up error and event codes, check addressing, registers, fibre links, SNMP counters and certificates, and convert Modbus and IEC 104 values. Everything runs in your browser; nothing is uploaded.",
+      "Tools for the network questions SCADA engineers meet every day — written so that an engineer without an IT background can diagnose the common problems and escalate the rest with evidence.",
+      "Check whether a laptop can reach an IED, audit the IP address register, decode MAC addresses and Ethernet frames, budget a fibre link, compare a discovery scan with the approved list and inspect certificates. For protocol captures see SCADA Protocols & Capture Analysis; for Windows servers see Windows, Servers & Troubleshooting.",
+    ],
+  },
+  "scada-protocols": {
+    slug: "scada-protocols-captures",
+    title: "SCADA Protocol & Capture Analysis Tools (IEC 104, Modbus, DNP3)",
+    intro: [
+      "Open a Wireshark capture of a telecontrol link and see what went wrong: IEC 60870-5-104 sequence numbers and timers, Modbus TCP exceptions, DNP3 link and application errors, each explained in plain language.",
+      "Supporting tools check IEC 104 parameters, serial polling cycles and register values, read SNMP counters, analyse PRP, HSR and RSTP redundancy and PTP/NTP time synchronisation, and merge event lists into one incident timeline.",
+    ],
+  },
+  "scada-windows": {
+    slug: "windows-servers-troubleshooting",
+    title: "Windows & Server Tools for SCADA Engineers",
+    intro: [
+      "Most SCADA servers, HMIs and engineering workstations run Windows. These tools explain what Windows is telling you: start with the Troubleshooting & Escalation Assistant, paste command outputs into the Command Output Explainer, and look up error and event codes.",
+      "The read-only AJ Collector script gathers a health report from a server without installing anything, and the Performance Log Analyser reads Performance Monitor files. Nothing is uploaded; reports are opened in your browser.",
     ],
   },
   commissioning: {
@@ -60,14 +76,14 @@ export const CATEGORY_PAGES: Record<string, CategoryPage> = {
     slug: "earthing-lightning",
     title: "Earthing, Lightning & Static Calculators",
     intro: [
-      "Design earthing grids to IEEE 80 with touch and step voltage checks, size rod, plate and strip electrodes to BS 7430 and ring electrodes to IEEE 142, assess lightning risk to IEC 62305-2 and size protection with the rolling sphere method, and check static bonding and ESD ignition risk.",
+      "Design earthing grids to IEEE 80 with touch and step voltage checks, size rod, plate and strip electrodes to BS 7430 and ring electrodes to IEEE 142, assess lightning risk to IEC 62305-2 and size protection with the rolling sphere method, check surge protective device ratings, and check static bonding and ESD ignition risk.",
     ],
   },
   transformers: {
     slug: "transformers-ct-vt",
     title: "Transformer, CT & VT Calculators",
     intro: [
-      "Size transformers, current transformers and voltage transformers: CT knee-point voltage and saturation to IEC 61869-2, VT burden and voltage factor to IEC 61869-3, transformer kVA sizing, losses and regulation, generator sizing, busbar ratings, and insulation resistance and polarization index tests to IEEE 43.",
+      "Size transformers, current transformers and voltage transformers: CT knee-point voltage and saturation to IEC 61869-2, VT burden and voltage factor to IEC 61869-3, transformer kVA sizing, losses and regulation, generator sizing, and insulation resistance and polarization index tests to IEEE 43.",
     ],
   },
   "power-quality": {
@@ -88,7 +104,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPage> = {
     slug: "backup-power-ups-generators",
     title: "UPS, Battery & Generator Sizing Calculators",
     intro: [
-      "Size backup power systems: stationary batteries to IEEE 485, UPS and battery autonomy, generators and fuel, transfer switches, NFPA 110 emergency power, battery energy storage, emergency lighting, CHP, microgrids and peak shaving.",
+      "Size backup power systems: stationary batteries to IEEE 485, UPS and battery autonomy, generators, fuel and synchronising checks, transfer switches, NFPA 110 emergency power, emergency lighting and CHP.",
     ],
   },
   instrumentation: {
@@ -100,16 +116,16 @@ export const CATEGORY_PAGES: Record<string, CategoryPage> = {
   },
   "solar-ev": {
     slug: "solar-ev-renewables",
-    title: "Solar PV, EV Charging & Renewables Calculators",
+    title: "Solar PV, EV Charging & Energy Storage Calculators",
     intro: [
-      "Design solar PV strings and cables, size inverters and charge controllers, choose panel tilt, size EV charge-point cables, breakers and RCDs to IEC 60364-7-722, and estimate wind turbine output.",
+      "Design solar PV strings and cables, size inverters and charge controllers, choose panel tilt, size EV charge-point cables, breakers and RCDs to IEC 60364-7-722, estimate wind turbine output, and size battery energy storage for backup or peak shaving.",
     ],
   },
   "building-services": {
     slug: "building-services",
     title: "Building Services Electrical Calculators",
     intro: [
-      "Electrical design for buildings and facilities: HVAC circuits to NEC 440, lighting by the lumen method, elevator demand and energy, data-center PUE, life-cycle cost, heat tracing and enclosure cooling.",
+      "Electrical design for buildings and facilities: HVAC circuits to NEC 440, lighting by the lumen method, elevator demand and energy, data-center PUE, life-cycle cost, heat tracing, enclosure cooling and AFCI/GFCI requirements.",
     ],
   },
 };

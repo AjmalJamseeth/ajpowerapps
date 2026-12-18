@@ -41,6 +41,9 @@ export function getGuideBySlug(slug: string): GuideDoc | undefined {
   return GUIDES.find((g) => g.slug === slug);
 }
 
+// Categories split out of a larger one share that category's guide.
+const GUIDE_GROUP: Record<string, string> = { "scada-protocols": "scada-it", "scada-windows": "scada-it" };
 export function getGuideForGroup(groupId: string): GuideDoc | undefined {
-  return GUIDES.find((g) => g.groupId === groupId);
+  const id = GUIDE_GROUP[groupId] ?? groupId;
+  return GUIDES.find((g) => g.groupId === id);
 }

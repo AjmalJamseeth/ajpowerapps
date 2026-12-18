@@ -248,7 +248,7 @@
  "/examples/voltage-unbalance-motor-derating-nema": "2026-11-14",
  "/examples/vt-sizing-burden-loading-accuracy-band": "2026-11-14",
  "/examples/wind-turbine-power-output-30m-rotor": "2026-11-06",
- "/guides": "2026-12-13",
+ "/guides": "2026-12-18",
  "/guides/backup-power-batteries-ups-generators": "2026-11-04",
  "/guides/building-services-facilities": "2026-11-04",
  "/guides/cables-line-engineering": "2026-11-14",
@@ -267,9 +267,10 @@
  "/resources": "2026-12-13",
  "/samples": "2026-12-13",
  "/scada": "2026-11-14",
+ "/standards": "2026-12-18",
  "/suites": "2026-12-13",
  "/terms": "2026-12-13",
  "/validation": "2026-12-13",
  "/verification": "2026-12-13",
- "__category__": "2026-12-13"
+ "__category__": "2026-12-18"
 }

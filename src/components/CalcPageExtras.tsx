@@ -4,7 +4,7 @@ import { BUILD_LABEL } from "@/lib/buildInfo";
 import { categoryHref } from "@/lib/categories";
 import { CALCULATOR_GROUPS } from "@/lib/calculatorCatalog";
 import { CALC_ARTICLES } from "@/lib/calcArticles";
-import { GUIDES } from "@/lib/guides";
+import { getGuideForGroup } from "@/lib/guides";
 import { getExamplesForCalculator } from "@/lib/workedExamples";
 import { REFERENCE_TABLES, type RefTable } from "@/lib/referenceTables";
 import { TOOL_GUIDES, type ToolGuide } from "@/lib/toolGuides";
@@ -94,8 +94,12 @@ function ToolGuideSection({ g, hasHowTo }: { g: ToolGuide; hasHowTo: boolean }) 
 export function CalcPageExtras({ href }: { href: string }) {
   const group = CALCULATOR_GROUPS.find((g) => g.calculators.some((c) => c.href === href));
   const article = CALC_ARTICLES[href];
-  const related = group ? group.calculators.filter((c) => c.href !== href && c.status === "live").slice(0, 8) : [];
-  const guide = group ? GUIDES.find((g) => g.groupId === group.id) : undefined;
+  // Related tools: the neighbours of this tool in its category (wrapping round), so every
+  // tool of a large category is linked from other tools — not only the first eight.
+  const live = group ? group.calculators.filter((c) => c.status === "live") : [];
+  const at = live.findIndex((c) => c.href === href);
+  const related = at < 0 ? live.slice(0, 8) : Array.from({ length: Math.min(8, live.length - 1) }, (_, k) => live[(at + 1 + k) % live.length]);
+  const guide = group ? getGuideForGroup(group.id) : undefined;
   const examples = getExamplesForCalculator(href);
   const refTables = REFERENCE_TABLES[href] ?? [];
   const toolGuide = TOOL_GUIDES[href];

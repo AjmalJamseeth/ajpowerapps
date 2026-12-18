@@ -17,7 +17,7 @@ const dateOf = (paths) => {
   return best || today;
 };
 const out = {};
-const pages = ["", "electrical", "scada", "calculators", "suites", "examples", "guides", "resources", "samples", "about", "verification", "validation", "terms", "privacy"];
+const pages = ["", "electrical", "scada", "calculators", "suites", "examples", "guides", "resources", "samples", "about", "verification", "validation", "terms", "privacy", "standards"];
 for (const p of pages) out[`/${p}`.replace(/\/$/, "") || "/"] = dateOf([p ? `src/app/${p}/page.tsx` : "src/app/page.tsx"]);
 for (const d of readdirSync("src/app/calculators", { withFileTypes: true })) if (d.isDirectory() && !d.name.startsWith("[")) out[`/calculators/${d.name}`] = dateOf([`src/app/calculators/${d.name}/`]);
 const findIn = (dir, slug) => readdirSync(dir).filter((f) => f.endsWith(".ts")).map((f) => join(dir, f)).find((f) => readFileSync(f, "utf8").includes(`"${slug}"`));

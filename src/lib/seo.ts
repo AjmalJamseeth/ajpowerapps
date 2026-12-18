@@ -46,7 +46,7 @@ export function ogImageFor(path: string): string {
   if (path === "/electrical" || ELECTRICAL_PATHS.has(path)) return "/og/electrical.png";
   return "/og/ajapps.png";
 }
-const SCADA_GROUPS = new Set(["iec-61850", "scada-it", "commissioning"]);
+const SCADA_GROUPS = new Set(["iec-61850", "scada-it", "scada-protocols", "scada-windows", "commissioning"]);
 const SCADA_PATHS = new Set<string>();
 const ELECTRICAL_PATHS = new Set<string>();
 for (const g of CALCULATOR_GROUPS) {

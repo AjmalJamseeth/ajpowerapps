@@ -2956,7 +2956,7 @@ section("Worked examples (November 2026)");
   assertTrue("Every engineering suite is placed in one section", SUITES.every((s) => domainOfHref(s.href) !== null));
   const liveH = new Set(CALCULATOR_GROUPS.flatMap((g) => g.calculators.filter((c) => c.status === "live").map((c) => c.href)));
   assertTrue("Cross-links point to live tools of the other section", DOMAIN_LIST.every((d) => d.cross.every((h) => liveH.has(h) && domainOfHref(h) !== d.id)));
-  assertTrue("SCADA section holds IEC 61850, SCADA & IT and commissioning; COMTRADE is under Electrical", groupsOf("scada").map((g) => g.id).join() === "iec-61850,scada-it,commissioning" && domainOfHref("/calculators/comtrade-fault-analyser") === "electrical" && DOMAINS.scada.cross.includes("/calculators/comtrade-fault-analyser"));
+  assertTrue("SCADA section holds IEC 61850, network, protocols, Windows and commissioning; COMTRADE is under Electrical", groupsOf("scada").map((g) => g.id).join() === "iec-61850,scada-it,scada-protocols,scada-windows,commissioning" && domainOfHref("/calculators/comtrade-fault-analyser") === "electrical" && DOMAINS.scada.cross.includes("/calculators/comtrade-fault-analyser"));
   const P = "public/samples/";
   const pl = parsePointList(readFileSync(P + "S13_GW1_IEC104_signal_list.csv", "utf8")), pj = ctNewProject("S13", "FAT", pl.points);
   const pk = capPackets(readCapture(new Uint8Array(readFileSync(P + "S13_IEC104_gateway_capture.pcap")))), cs = analyse104(tcpConns(pk, [2404]));

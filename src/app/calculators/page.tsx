@@ -47,7 +47,7 @@ export default function CalculatorsIndex() {
         <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">Calculators</h1>
         <p className="mt-2 max-w-2xl text-muted">
           {TOTAL_LIVE_COUNT} tools in two sections — <Link href="/electrical" className="text-accent hover:underline">Electrical Power Engineering</Link> and{" "}
-          <Link href="/scada" className="text-accent-2 hover:underline">SCADA, IEC 61850 &amp; Automation</Link> — organized into {CALCULATOR_GROUPS.length} categories.
+          <Link href="/scada" className="text-accent-2 hover:underline">SCADA, IEC 61850 &amp; Automation</Link> — organized into {CALCULATOR_GROUPS.length} categories. You can also <Link href="/standards" className="text-accent-2 hover:underline">browse by standard</Link> (IEC, IEEE, NEC, BS).
         </p>
         <div className="mt-6">
           <SiteSearch />

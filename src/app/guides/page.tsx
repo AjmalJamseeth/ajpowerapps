@@ -3,7 +3,7 @@ import NavBar from "@/components/NavBar";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionJsonLd } from "@/lib/seo";
 import { CALCULATOR_GROUPS } from "@/lib/calculatorCatalog";
-import { GUIDES, TOTAL_GUIDES } from "@/lib/guides";
+import { GUIDES, TOTAL_GUIDES, getGuideForGroup } from "@/lib/guides";
 import { pageMeta } from "@/lib/seo";
 import { DOMAIN_LIST, domainOfGroup } from "@/lib/domains";
 
@@ -56,7 +56,7 @@ export default function GuidesIndexPage() {
             </Link>
           ))}
 
-          {CALCULATOR_GROUPS.filter((g) => domainOfGroup(g.id) === d.id && !GUIDES.some((guide) => guide.groupId === g.id)).map((g) => (
+          {CALCULATOR_GROUPS.filter((g) => domainOfGroup(g.id) === d.id && !getGuideForGroup(g.id)).map((g) => (
             <div
               key={g.id}
               className="flex flex-col rounded-xl border border-dashed border-border bg-surface/40 p-6 text-muted"

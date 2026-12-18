@@ -40,7 +40,7 @@ export const DOMAINS: Record<DomainId, Domain> = {
     kicker: "IEC 61850 · networks · protocols · commissioning",
     tagline: "Engineer, commission and troubleshoot substation automation and SCADA: IEC 61850 SCL, GOOSE and sampled values, station networks, telecontrol protocols, time synchronisation, cybersecurity and commissioning records.",
     intro: "Tools for substation automation and SCADA engineers — from the SCD and the network design to the capture taken on site — written so that an engineer without a network background can find the fault, understand it and escalate with evidence. Files are read in your browser and never uploaded.",
-    groups: ["iec-61850", "scada-it", "commissioning"],
+    groups: ["iec-61850", "scada-it", "scada-protocols", "scada-windows", "commissioning"],
     suites: ["/calculators/iec-61850-scl-editor", "/calculators/scl-netstudio", "/calculators/iec-61850-academy"],
     cross: ["/calculators/comtrade-fault-analyser", "/calculators/distance-protection-settings"],
   },

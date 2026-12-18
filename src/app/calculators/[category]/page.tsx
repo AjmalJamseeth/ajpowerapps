@@ -5,7 +5,7 @@ import { DOMAINS, domainOfGroup } from "@/lib/domains";
 import { JsonLd } from "@/components/JsonLd";
 import { CALCULATOR_GROUPS } from "@/lib/calculatorCatalog";
 import { CATEGORY_PAGES, categoryHref, groupIdForSlug } from "@/lib/categories";
-import { GUIDES } from "@/lib/guides";
+import { getGuideForGroup } from "@/lib/guides";
 import { WORKED_EXAMPLES } from "@/lib/workedExamples";
 import { SITE_URL, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
@@ -36,7 +36,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   if (!d) notFound();
   const { id, group, page } = d;
   const calcs = group.calculators.filter((c) => c.status === "live");
-  const guide = GUIDES.find((g) => g.groupId === id);
+  const guide = getGuideForGroup(id);
   const examples = WORKED_EXAMPLES.filter((e) => e.groupId === id);
   const url = `${SITE_URL}${categoryHref(id)}`;
   const others = CALCULATOR_GROUPS.filter((g) => g.id !== id);

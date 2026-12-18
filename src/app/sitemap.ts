@@ -3,6 +3,7 @@ import { CALCULATOR_GROUPS } from "@/lib/calculatorCatalog";
 import { WORKED_EXAMPLES } from "@/lib/workedExamples";
 import { GUIDES } from "@/lib/guides";
 import { CATEGORY_PAGES } from "@/lib/categories";
+import { STANDARD_FAMILIES } from "@/lib/standards";
 import LAST_MODIFIED from "@/lib/lastModified.json";
 
 // Auto-generated from the same catalog/example/guide data the pages
@@ -23,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/scada`, lastModified: lm("/scada"), changeFrequency: "weekly", priority: 0.95 },
     { url: `${BASE_URL}/calculators`, lastModified: lm("/calculators"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/suites`, lastModified: lm("/suites"), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE_URL}/standards`, lastModified: lm("/standards"), changeFrequency: "monthly", priority: 0.7 },
+    ...STANDARD_FAMILIES.map((f) => ({ url: `${BASE_URL}/standards/${f.id}`, lastModified: lm("/standards"), changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${BASE_URL}/examples`, lastModified: lm("/examples"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/guides`, lastModified: lm("/guides"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/resources`, lastModified: lm("/resources"), changeFrequency: "monthly", priority: 0.6 },
