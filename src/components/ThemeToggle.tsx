@@ -2,7 +2,7 @@
 
 import { Sun, Moon } from "lucide-react";
 
-const STORAGE_KEY = "ajapps-theme";
+const STORAGE_KEY = "ajapps-theme-v2";
 
 // No React state here on purpose: which icon is visible is driven entirely
 // by CSS off the `.light` class already present on <html> (set before paint

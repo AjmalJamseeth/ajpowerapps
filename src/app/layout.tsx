@@ -39,23 +39,22 @@ export const metadata: Metadata = {
 };
 
 // Runs before paint so the correct theme class is on <html> before any
-// content renders — avoids a flash of the wrong theme on load. Dark is
-// always the site's default; light mode only applies if the visitor has
-// explicitly chosen it before via the ThemeToggle (saved to localStorage).
-// The OS/browser color-scheme preference is intentionally not consulted,
-// so a light-mode OS does not silently override the site's dark default.
+// content renders. The light theme ("Daylight") is the default: the server
+// sends <html class="light">. The dark theme ("Vivid dark") applies only when
+// the visitor chose it with the ThemeToggle (saved to localStorage). The key
+// carries a version so choices saved under the old dark-by-default design
+// are not carried over.
 const THEME_INIT_SCRIPT = `
 (function () {
   try {
-    var saved = localStorage.getItem("ajapps-theme");
-    if (saved === "light") document.documentElement.classList.add("light");
+    if (localStorage.getItem("ajapps-theme-v2") === "dark") document.documentElement.classList.remove("light");
   } catch (e) {}
 })();
 `;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+    <html lang="en" className="light h-full antialiased" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

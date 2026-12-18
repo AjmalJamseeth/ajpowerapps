@@ -5,15 +5,17 @@ html {
 }
 
 :root {
-  --background: #020617;
-  --surface: #0f172a;
-  --surface-2: #1e293b;
-  --foreground: #e2e8f0;
-  --muted: #94a3b8;
-  --accent: #fbbf24;
-  --accent-2: #22d3ee;
-  --border: #1e293b;
-  --pass: #34d399;
+  /* Dark theme ("Vivid dark"): indigo page, violet + cyan accents.
+     Applies when <html> does not carry the .light class. */
+  --background: #0f1226;
+  --surface: #1a1f3d;
+  --surface-2: #232a52;
+  --foreground: #f4f6ff;
+  --muted: #b4bce0;
+  --accent: #22d3ee;
+  --accent-2: #a78bfa;
+  --border: #343d70;
+  --pass: #4ade80;
   --fail: #f87171;
 }
 
@@ -39,21 +41,20 @@ body {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/* ---- Light theme: applied via a `.light` class on <html>, toggled by
-   ThemeToggle.tsx and persisted to localStorage. Dark (the :root values
-   above) remains the default when no class is present. ---- */
+/* ---- Light theme ("Daylight", the default): the .light class is on <html>
+   from the server; ThemeToggle.tsx removes it for the dark theme and saves
+   the choice to localStorage. ---- */
 .light {
-  /* Soft grey page with white cards, so sections and cards stand out */
-  --background: #eef2f6;
+  --background: #f6f8fc;
   --surface: #ffffff;
-  --surface-2: #e7ecf2;
-  --foreground: #0b1b2e;
-  --muted: #475569;
-  --border: #d3dbe6;
+  --surface-2: #eef3fb;
+  --foreground: #0f1b2d;
+  --muted: #55647a;
+  --border: #dbe3ef;
   --pass: #15803d;
   --fail: #b91c1c;
-  --accent: #b45309;
-  --accent-2: #0e7490;
+  --accent: #c2410c;   /* orange: energy / Electrical */
+  --accent-2: #1d4ed8; /* blue: data / SCADA, links */
 }
 
 /* ---- Report-mode: temporary light-theme + single-column override used
@@ -99,38 +100,31 @@ body {
 }
 
 /* =====================================================================
-   Futuristic skin (dark theme only). Scoped to :root:not(.light) so the
-   light theme and PDF report-mode keep their clean print-friendly look.
-   Pure CSS layered over existing utility classes — no markup changes
-   are required for it to apply site-wide.
+   Dark theme skin ("Vivid dark"). Scoped to :root:not(.light) so the
+   light theme and PDF report-mode are not affected.
    ===================================================================== */
 :root:not(.light):not(.report-mode) body {
-  background-color: #01030d;
+  background-color: #0f1226;
   background-image:
-    radial-gradient(900px circle at 8% -10%, rgba(34, 211, 238, 0.13), transparent 55%),
-    radial-gradient(800px circle at 100% 0%, rgba(251, 191, 36, 0.09), transparent 50%),
-    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-  background-size: auto, auto, 44px 44px, 44px 44px;
+    radial-gradient(900px circle at 5% -10%, rgba(139, 92, 246, 0.28), transparent 55%),
+    radial-gradient(800px circle at 100% 0%, rgba(34, 211, 238, 0.16), transparent 50%);
   background-attachment: fixed;
 }
 
-/* Glass cards */
+/* Cards */
 :root:not(.light):not(.report-mode) .rounded-xl.border.bg-surface,
 :root:not(.light):not(.report-mode) .rounded-lg.border.bg-surface,
 :root:not(.light):not(.report-mode) .rounded-lg.border.bg-surface\/60 {
-  background-color: rgba(15, 23, 42, 0.55);
-  background-image: linear-gradient(160deg, rgba(34, 211, 238, 0.06), transparent 40%);
-  border-color: rgba(34, 211, 238, 0.16);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 30px -12px rgba(0, 0, 0, 0.7);
+  background-color: #1a1f3d;
+  background-image: linear-gradient(160deg, rgba(139, 92, 246, 0.10), transparent 45%);
+  border-color: #343d70;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 30px -12px rgba(0, 0, 0, 0.7);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 :root:not(.light):not(.report-mode) a.rounded-xl.border:hover,
 :root:not(.light):not(.report-mode) a.rounded-lg.border:hover {
-  border-color: rgba(34, 211, 238, 0.55);
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 10px 40px -10px rgba(34, 211, 238, 0.35);
+  border-color: rgba(167, 139, 250, 0.8);
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.35), 0 12px 40px -10px rgba(139, 92, 246, 0.5);
   transform: translateY(-2px);
 }
 
@@ -138,30 +132,33 @@ body {
 :root:not(.light):not(.report-mode) input,
 :root:not(.light):not(.report-mode) select,
 :root:not(.light):not(.report-mode) textarea {
-  background-color: rgba(2, 6, 23, 0.6);
+  background-color: #141833;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 :root:not(.light):not(.report-mode) input:focus,
 :root:not(.light):not(.report-mode) select:focus,
 :root:not(.light):not(.report-mode) textarea:focus {
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18), 0 0 18px rgba(34, 211, 238, 0.25);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.35);
 }
 
-/* Primary buttons / logo mark */
+/* Primary buttons: violet with white text. Logo mark: cyan. */
 :root:not(.light):not(.report-mode) button.bg-accent,
-:root:not(.light):not(.report-mode) a.bg-accent,
-:root:not(.light):not(.report-mode) span.bg-accent.rounded-md {
-  background-image: linear-gradient(135deg, #fde68a 0%, #fbbf24 45%, #f59e0b 100%);
-  box-shadow: 0 0 22px -4px rgba(251, 191, 36, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+:root:not(.light):not(.report-mode) a.bg-accent {
+  background-image: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px -8px rgba(139, 92, 246, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 :root:not(.light):not(.report-mode) button.bg-accent:hover,
 :root:not(.light):not(.report-mode) a.bg-accent:hover {
-  box-shadow: 0 0 30px -2px rgba(251, 191, 36, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 30px -6px rgba(139, 92, 246, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+:root:not(.light):not(.report-mode) span.bg-accent.rounded-md {
+  background-image: linear-gradient(135deg, #67e8f9 0%, #06b6d4 100%);
 }
 
-/* Header: glowing neon underline */
+/* Header */
 :root:not(.light):not(.report-mode) header.sticky {
-  background-color: rgba(1, 3, 13, 0.72);
+  background-color: rgba(20, 24, 51, 0.92);
   border-bottom-color: transparent;
 }
 :root:not(.light):not(.report-mode) header.sticky::after {
@@ -170,49 +167,67 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.7), rgba(251, 191, 36, 0.6), transparent);
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+  height: 2px;
+  background: linear-gradient(90deg, #7c3aed, #22d3ee);
 }
 
-/* Dropdown menus: solid, so the page underneath never shows through. A
-   blurred backdrop cannot work here (the header is itself the backdrop root),
-   and the glass-card rule must not make the menu translucent. */
+/* Dropdown menus: solid, so the page underneath never shows through. */
 :root:not(.light):not(.report-mode) header .group > div.nav-menu.absolute {
-  background-color: #070c1e;
+  background-color: #141833;
   background-image: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border-color: rgba(34, 211, 238, 0.3);
-  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(34, 211, 238, 0.08);
+  border-color: #343d70;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85);
 }
-:root:not(.light):not(.report-mode) header .group > div.nav-menu a.text-muted { color: #cbd5e1; }
-:root:not(.light):not(.report-mode) header .group > div.nav-menu a.text-muted:hover { color: #f8fafc; background-color: #142038; }
+:root:not(.light):not(.report-mode) header .group > div.nav-menu a.text-muted { color: #d5dbf5; }
+:root:not(.light):not(.report-mode) header .group > div.nav-menu a.text-muted:hover { color: #ffffff; background-color: #232a52; }
 .light:not(.report-mode) header .group > div.nav-menu.absolute {
   background-color: #ffffff;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
-/* Headings & text accents */
+/* Page titles */
 :root:not(.light):not(.report-mode) h1 {
-  background-image: linear-gradient(100deg, #f8fafc 20%, #67e8f9 60%, #fbbf24 100%);
+  background-image: linear-gradient(100deg, #ffffff 20%, #c4b5fd 60%, #67e8f9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 ::selection {
-  background: rgba(34, 211, 238, 0.35);
+  background: rgba(96, 165, 250, 0.35);
 }
 
-/* Slim neon scrollbar */
+/* Hero band: violet to cyan */
+:root:not(.light):not(.report-mode) .hero-band {
+  --foreground: #ffffff;
+  --muted: #e9e3ff;
+  --border: rgba(255, 255, 255, 0.22);
+  --surface: rgba(255, 255, 255, 0.10);
+  --surface-2: rgba(255, 255, 255, 0.16);
+  --accent: #a5f3fc;
+  --accent-2: #ede9fe;
+  color: #ffffff;
+  background-image: linear-gradient(125deg, #4c1d95 0%, #7c3aed 45%, #06b6d4 100%);
+}
+:root:not(.light):not(.report-mode) .hero-band .hero-title { background-image: none; -webkit-text-fill-color: #ffffff; color: #ffffff; }
+:root:not(.light):not(.report-mode) .hero-band .hero-orb { display: none; }
+:root:not(.light):not(.report-mode) .hero-band a.bg-accent { background-image: none; background-color: #ffffff; color: #1e1b4b; box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.6); }
+:root:not(.light):not(.report-mode) .hero-band .rounded-lg.border.bg-surface\/60 { background-color: rgba(255, 255, 255, 0.12); background-image: none; border-color: rgba(255, 255, 255, 0.25); }
+:root:not(.light):not(.report-mode) .hero-band #search {
+  --surface: #141833; --surface-2: #232a52; --foreground: #f4f6ff; --muted: #b4bce0; --border: #343d70; --accent-2: #a78bfa;
+  color: var(--foreground);
+}
+
+/* Scrollbar */
 :root:not(.light) ::-webkit-scrollbar { width: 10px; height: 10px; }
-:root:not(.light) ::-webkit-scrollbar-track { background: #020617; }
+:root:not(.light) ::-webkit-scrollbar-track { background: #0f1226; }
 :root:not(.light) ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#155e75, #78350f);
+  background: linear-gradient(#7c3aed, #0891b2);
   border-radius: 8px;
-  border: 2px solid #020617;
+  border: 2px solid #0f1226;
 }
 
 /* Hero decorations (home page) */
@@ -275,14 +290,14 @@ body {
 }
 
 /* =====================================================================
-   Light theme contrast layer: grey page, white cards with soft shadows,
-   grey/white section banding, and navy bands for the home hero and the
-   footer. Report-mode (PDF capture) is excluded so reports stay plain.
+   Light theme skin ("Daylight"): near-white page, white cards with soft
+   shadows, a blue hero band, blue primary buttons and an orange logo.
+   Report-mode (PDF capture) is excluded so reports stay plain.
    ===================================================================== */
 .light:not(.report-mode) header.sticky {
-  background-color: rgba(255, 255, 255, 0.94);
-  border-bottom-color: #d3dbe6;
-  box-shadow: 0 1px 0 rgba(11, 27, 46, 0.04), 0 6px 18px -12px rgba(11, 27, 46, 0.25);
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom-color: #dbe3ef;
+  box-shadow: 0 6px 18px -12px rgba(15, 27, 45, 0.25);
 }
 .light:not(.report-mode) header.sticky::after {
   content: "";
@@ -291,106 +306,98 @@ body {
   right: 0;
   bottom: 0;
   height: 2px;
-  background: linear-gradient(90deg, #0e7490, #14b8a6 45%, #f59e0b);
-  opacity: 0.85;
+  background: linear-gradient(90deg, #1d4ed8, #38bdf8 55%, #f97316);
 }
 .light:not(.report-mode) header .group > div.absolute {
-  box-shadow: 0 18px 40px -16px rgba(11, 27, 46, 0.35);
+  box-shadow: 0 18px 40px -16px rgba(15, 27, 45, 0.35);
 }
 
-/* White cards that lift off the grey page */
+/* White cards that lift off the page */
 .light:not(.report-mode) .rounded-xl.border.bg-surface,
 .light:not(.report-mode) .rounded-lg.border.bg-surface {
   background-color: #ffffff;
-  box-shadow: 0 1px 2px rgba(11, 27, 46, 0.05), 0 6px 18px -10px rgba(11, 27, 46, 0.18);
+  box-shadow: 0 1px 2px rgba(15, 27, 45, 0.05), 0 8px 22px -12px rgba(15, 27, 45, 0.22);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 .light:not(.report-mode) a.rounded-xl.border:hover,
 .light:not(.report-mode) a.rounded-lg.border:hover {
-  border-color: rgba(14, 116, 144, 0.55);
-  box-shadow: 0 2px 4px rgba(11, 27, 46, 0.06), 0 14px 30px -12px rgba(14, 116, 144, 0.35);
+  border-color: rgba(29, 78, 216, 0.6);
+  box-shadow: 0 2px 4px rgba(15, 27, 45, 0.06), 0 16px 32px -12px rgba(29, 78, 216, 0.35);
   transform: translateY(-2px);
 }
 
-/* Section banding: sections marked bg-surface/40 become a deeper grey band;
-   plain sections sit on the lighter page grey */
-.light:not(.report-mode) section.bg-surface\/40 {
-  background-color: #e3e9f0;
-}
-.light:not(.report-mode) .band-white {
-  background-color: #ffffff;
-}
+/* Section banding */
+.light:not(.report-mode) section.bg-surface\/40 { background-color: #eaf1ff; }
+.light:not(.report-mode) .band-white { background-color: #ffffff; }
 
-/* Inputs: white with a clear border and a teal focus ring */
+/* Inputs: white with a clear border and a blue focus ring */
 .light:not(.report-mode) input,
 .light:not(.report-mode) select,
 .light:not(.report-mode) textarea {
   background-color: #ffffff;
-  border-color: #c3cedb;
+  border-color: #c5d1e3;
 }
 .light:not(.report-mode) input:focus,
 .light:not(.report-mode) select:focus,
 .light:not(.report-mode) textarea:focus {
-  box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.18);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
 }
 
-/* Primary buttons and logo mark: warm amber gradient */
+/* Primary buttons: blue with white text. Logo mark: orange. */
 .light:not(.report-mode) button.bg-accent,
-.light:not(.report-mode) a.bg-accent,
+.light:not(.report-mode) a.bg-accent {
+  background-image: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -8px rgba(29, 78, 216, 0.7);
+}
 .light:not(.report-mode) span.bg-accent.rounded-md {
-  background-image: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-  box-shadow: 0 4px 14px -6px rgba(180, 83, 9, 0.6);
+  background-image: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  color: #ffffff;
 }
 
-/* Navy bands: home hero and footer */
+/* Blue bands: hero and footer */
 .light:not(.report-mode) .hero-band,
 .light:not(.report-mode) footer {
-  --background: #0b1f3a;
-  --surface: rgba(255, 255, 255, 0.07);
-  --surface-2: rgba(255, 255, 255, 0.12);
-  --foreground: #f1f5f9;
-  --muted: #b8c4d4;
-  --border: rgba(255, 255, 255, 0.16);
-  --accent: #fbbf24;
-  --accent-2: #5eead4;
+  --background: #1e3a8a;
+  --surface: rgba(255, 255, 255, 0.12);
+  --surface-2: rgba(255, 255, 255, 0.18);
+  --foreground: #ffffff;
+  --muted: #dbeafe;
+  --border: rgba(255, 255, 255, 0.25);
+  --accent: #fdba74;
+  --accent-2: #bfdbfe;
   color: var(--foreground);
 }
 .light:not(.report-mode) .hero-band {
-  background-color: #0b1f3a;
-  background-image:
-    radial-gradient(900px circle at 10% -10%, rgba(20, 184, 166, 0.28), transparent 55%),
-    radial-gradient(700px circle at 100% 10%, rgba(245, 158, 11, 0.18), transparent 50%),
-    linear-gradient(160deg, #0b1f3a 0%, #102c4f 55%, #0d2442 100%);
+  background-color: #1e3a8a;
+  background-image: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #38bdf8 100%);
 }
 .light:not(.report-mode) .hero-band .hero-grid,
 .light:not(.report-mode) .hero-band .hero-wave { display: block; }
 .light:not(.report-mode) .hero-band .hero-grid {
   background-image:
-    linear-gradient(rgba(148, 197, 255, 0.10) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 197, 255, 0.10) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.10) 1px, transparent 1px);
 }
-.light:not(.report-mode) .hero-band .hero-title {
-  background-image: linear-gradient(100deg, #ffffff 15%, #99f6e4 60%, #fcd34d 100%);
-  -webkit-text-fill-color: transparent;
-}
-.light:not(.report-mode) .hero-band a.bg-accent {
-  background-image: linear-gradient(135deg, #fde68a 0%, #fbbf24 45%, #f59e0b 100%);
-}
-/* keep the search box white and readable inside the navy hero */
+.light:not(.report-mode) .hero-band .hero-title { background-image: none; -webkit-text-fill-color: #ffffff; color: #ffffff; }
+.light:not(.report-mode) .hero-band a.bg-accent { background-image: none; background-color: #ffffff; color: #0f1b2d; box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.45); }
+.light:not(.report-mode) .hero-band .rounded-lg.border.bg-surface\/60 { background-color: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); box-shadow: none; }
+/* keep the search box white and readable inside the blue hero */
 .light:not(.report-mode) .hero-band #search {
   --surface: #ffffff;
-  --surface-2: #eef2f6;
-  --foreground: #0b1b2e;
-  --muted: #475569;
-  --border: #d3dbe6;
+  --surface-2: #eef3fb;
+  --foreground: #0f1b2d;
+  --muted: #55647a;
+  --border: #dbe3ef;
+  --accent-2: #1d4ed8;
   color: var(--foreground);
 }
 .light:not(.report-mode) footer {
-  background-color: #0b1f3a;
-  border-top: 3px solid #0e7490;
+  background-color: #172554;
+  border-top: 3px solid #f97316;
 }
 .light:not(.report-mode) .band-white a.rounded-xl.border {
-  border-top: 3px solid #0e7490;
+  border-top: 3px solid #2563eb;
 }
 
 /* Logo monogram drawn with CSS so crawlers read the brand as "AJapps", not "AAJapps" */
