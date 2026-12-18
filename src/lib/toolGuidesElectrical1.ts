@@ -7,6 +7,54 @@ import type { ToolGuide } from "./toolGuides";
 const DEVICE = "A current browser. The calculation runs on your own device; nothing you enter is uploaded.";
 
 export const ELECTRICAL_GUIDES_1: Record<string, ToolGuide> = {
+  "/calculators/arc-flash-protection-settings": {
+    what: "Protection & Arc-Flash Studio: proposes relay setting changes that bring each bus down to a target arc-flash PPE category while keeping the protection graded.",
+    can: [
+      "Evaluate every bus at maximum fault, minimum fault and the IEEE 1584-2018 reduced arcing current, and compare the incident energy with the target category.",
+      "Search for the smallest change: TMS first, then pickup, then an instantaneous element, then (if you allow it) a more inverse curve; downstream relays can be speeded up within their own grading limits.",
+      "Re-check grading over the whole current range for every proposal and keep instantaneous elements above downstream maximum fault and inrush.",
+      "Show the single-line diagram, time-current chart (before and after), grading, damage-curve and change tables; open and save Protection Coordination Suite project files.",
+    ],
+    why: [
+      "Reducing incident energy usually means faster clearing, and faster clearing can break selectivity. Doing both checks together avoids trading one problem for another.",
+      "When settings alone cannot reach the target, the tool says so and states the clearing time still needed, so hardware options (maintenance switch, arc-flash relay) can be justified.",
+    ],
+    understand: [
+      "Incident energy is roughly proportional to arcing current × clearing time; at the reduced arcing current a relay can be much slower, which is why both cases are evaluated.",
+      "The grading margin must cover breaker opening time, relay overshoot and errors; the margins are inputs you set, not fixed values.",
+      "If the existing settings do not grade, the proposal restores the margin first. That can make an upstream relay slower and raise the energy at its bus; the tool states this at the top of the cautions.",
+      "Only three-phase faults at the maximum fault level are graded; currents are referred through transformers by voltage ratio.",
+    ],
+    need: [
+      "The network: buses, sources, transformers, cables and fault levels (maximum and minimum).",
+      "Every protective device with its present settings and curve, its load current and inrush.",
+      "Bus arc-flash data: equipment class, electrode configuration, working distance and gap.",
+      DEVICE,
+    ],
+    use: [
+      "Build the network and enter the protection devices, or open a Protection Coordination Suite project.",
+      "Set the target category per bus, the preferred and minimum grading margin, TMS limits and which changes are allowed.",
+      "Read the result, the cautions and the before/after time-current chart, then download the report or the project.",
+    ],
+    output: [
+      "Proposed settings per relay with the reason for each change and the resulting incident energy per bus.",
+      "Grading table, limiting constraint and hardware recommendations where the target cannot be met.",
+    ],
+    interpret: [
+      "A met target with all grading checks passed is a proposal for a protection engineer to review, not a setting sheet.",
+      "Where the limiting constraint is grading, look at the downstream device first; where it is the instantaneous floor, check inrush and downstream fault level data.",
+      "A caution that energy rises means the existing settings were faster only because they were not selective.",
+    ],
+    basis: [
+      "IEEE Std 1584-2018 incident energy and arcing-current variation; IEC 60909-0 maximum and minimum fault currents.",
+      "IEC 60255-151 and IEEE C37.112 inverse-time curves; NFPA 70E categories as reference values.",
+    ],
+    limits: [
+      "Earth-fault grading, CT saturation and manufacturer-specific curves are not verified.",
+      "Relay times exclude tolerance. Re-run the arc-flash study after applying any setting change.",
+    ],
+  },
+
   "/calculators/arc-flash-study": {
     what: "A network arc-flash study to IEEE 1584-2018: incident energy, arc-flash boundary and indicative PPE category per bus, with labels and a numbered manual calculation.",
     can: [

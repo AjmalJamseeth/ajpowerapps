@@ -2104,6 +2104,16 @@ section("IEEE 1584-2018 Arc Flash (Annex D)");
   assertTrue("A very fast R2 lowers LV-board energy", ev.buses.find((b) => b.busId === "b2")!.eCal < bus(sol.before, "b2").eCal);
   assertTrue("…but is flagged as breaking grading over R1", ev.grading.some((g) => g.upId === "r2" && g.pass === false));
   assertTrue("Tool proposal keeps grading where that proposal does not", sol.gradingAfter.every((g) => g.pass !== false));
+  // existing settings that do not grade: restoring the margin may raise energy, and that is always stated
+  const broken = JSON.parse(JSON.stringify(st));
+  broken.relays.find((x: { id: string }) => x.id === "r2").tms = 0.07; // LV incomer faster than the MCC feeder below it
+  broken.relays.find((x: { id: string }) => x.id === "r1").tms = 1.08;
+  broken.targets = { b1: 4, b2: 2, b3: 1 };
+  const bs = solveProtection(broken);
+  const rose = bs.after.filter((a) => a.eCal > bs.before.find((b) => b.busId === a.busId)!.eCal * 1.01);
+  assertTrue("Mis-graded existing settings: grading is restored", bs.gradingBefore.some((g) => g.pass === false) && bs.gradingAfter.filter((g) => g.pass === false).length <= bs.gradingBefore.filter((g) => g.pass === false).length);
+  assertTrue("…and every bus whose energy rises is named in a caution", rose.length > 0 && rose.every((a) => bs.cautions.some((c) => c.startsWith(a.name) && /RISES/.test(c))));
+  assertTrue("Default study raises no energy, so carries no such caution", !sol.cautions.some((c) => /RISES/.test(c)));
 }
 
 // --------------------------------------------------------------------------

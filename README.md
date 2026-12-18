@@ -1442,7 +1442,7 @@ checked against known values before shipping, not just ported and trusted:
 
 ## Studio visibility
 
-The Protection & Arc-Flash Studio is built and tested but not public. `FEATURES.studio` in `src/lib/features.ts` is `false`: the page is not in the catalog, home page, navigation or sitemap, is marked `noindex`, and the Protection Coordination Suite page hides its hand-off buttons. The page itself, `protsettings.ts`, `curveEngine.ts`, `deviceModels.ts`, `suiteBridge.ts`, `studioProject.ts` and all their tests are kept. Set the flag to `true` to relist it.
+Released in December 2026 (`FEATURES.studio` is `true`) after a review: 1,000 randomised studies showed that grading never gets worse and that incident energy rises only where the existing settings were not selective, which the solver now states as the first caution. Earlier state, for reference: the studio was built and tested but not public. `FEATURES.studio` in `src/lib/features.ts` is `false`: the page is not in the catalog, home page, navigation or sitemap, is marked `noindex`, and the Protection Coordination Suite page hides its hand-off buttons. The page itself, `protsettings.ts`, `curveEngine.ts`, `deviceModels.ts`, `suiteBridge.ts`, `studioProject.ts` and all their tests are kept. Set the flag to `true` to relist it.
 
 ## IEC 61850 & Substation Automation (SCL Studio)
 

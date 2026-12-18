@@ -270,6 +270,11 @@ const CALC_SEO: Record<string, { title: string; description: string }> = {
     description:
       "Arc flash calculator: incident energy, arc-flash boundary and indicative PPE category using IEEE 1584-2018, IEEE 1584-2002 or the Ralph Lee method.",
   },
+  "/calculators/arc-flash-protection-settings": {
+    title: "Arc Flash Mitigation by Relay Settings – Coordination Kept",
+    description:
+      "Set a target arc-flash PPE category per bus and get relay settings that reach it without losing grading: IEEE 1584-2018 energy, IEC 60909 faults and IDMT coordination in one study.",
+  },
   "/calculators/arc-flash-study": {
     title: "Arc Flash Study Software – IEEE 1584-2018 Online",
     description:

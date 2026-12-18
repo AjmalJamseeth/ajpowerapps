@@ -842,6 +842,14 @@ export function solveProtection(study: ProtStudy): ProtSolution {
   if (changes.some((c) => c.after.instPickupA > 0 && c.before.instPickupA !== c.after.instPickupA)) {
     cautions.push("A new or lowered instantaneous element was proposed: confirm CT saturation, breaker making capacity and that the setting stays above the transformer inrush and motor starting current.");
   }
+  // A proposal that restores selectivity can make an upstream device slower than it was, and so
+  // raise the incident energy at its bus. That must never pass unnoticed.
+  for (const x of after) {
+    const b0 = before.find((y) => y.busId === x.busId);
+    if (b0 && Number.isFinite(x.eCal) && Number.isFinite(b0.eCal) && x.eCal > b0.eCal * 1.01) {
+      cautions.unshift(`${x.name}: incident energy RISES from ${f1(b0.eCal, 1)} to ${f1(x.eCal, 1)} cal/cm². The existing settings did not grade with the downstream protection, and restoring the grading margin makes this device slower. If the higher energy is not acceptable, keep the faster setting only with a documented loss of selectivity, or use the hardware options (maintenance switch, arc-flash detection, zone-selective interlocking).`);
+    }
+  }
   cautions.push("Grading is checked for three-phase faults at the maximum fault level, with currents referred through transformers by the voltage ratio (no phase-shift or L-L correction). Earth-fault grading is not verified, and transformer / cable damage curves are checked only for relays that have a protected asset entered.");
   for (const r of cur) {
     if (!isFixed(r) && !(r.loadA > 0) && opt.allowPickup) cautions.push(`${r.name}: no maximum load current entered, so its pickup was left unchanged. Enter the load current to let the solver lower the pickup safely.`);
