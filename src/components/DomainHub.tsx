@@ -3,7 +3,6 @@ import NavBar from "@/components/NavBar";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionJsonLd } from "@/lib/seo";
 import SiteSearch from "@/components/SiteSearch";
-import { buildSearchIndex } from "@/lib/searchIndex";
 import { categoryHref } from "@/lib/categories";
 import { DOMAINS, groupsOf, suitesOf, liveCount, domainOfGroup, domainOfHref, type DomainId } from "@/lib/domains";
 import { GUIDES } from "@/lib/guides";
@@ -16,7 +15,6 @@ export function DomainHub({ id }: { id: DomainId }) {
   const groups = groupsOf(id), suites = suitesOf(id);
   const guides = GUIDES.filter((g) => domainOfGroup(g.groupId) === id);
   const samples = SAMPLE_FILES.filter((f) => f.openIn.some((o) => domainOfHref(o.href) === id));
-  const search = buildSearchIndex().filter((s) => s.kind !== "Calculator" || domainOfHref(s.href) === id);
   const tone = id === "electrical" ? { text: "text-accent", border: "border-accent/40", bg: "bg-accent/10", hover: "hover:border-accent/60" } : { text: "text-accent-2", border: "border-accent-2/40", bg: "bg-accent-2/10", hover: "hover:border-accent-2/60" };
   return (
     <div className="flex flex-1 flex-col">
@@ -30,8 +28,8 @@ export function DomainHub({ id }: { id: DomainId }) {
           <h1 className="hero-title mt-5 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{d.title}</h1>
           <p className="mt-4 max-w-3xl text-lg text-muted">{d.tagline}</p>
           <p className="mt-3 max-w-3xl text-sm text-muted">{d.intro}</p>
-          <div className="mt-7 max-w-2xl"><SiteSearch items={search} /></div>
-          <div className="mt-6 grid max-w-2xl grid-cols-3 gap-3">
+          <div className="mt-7 max-w-2xl"><SiteSearch domain={id} /></div>
+          <div className="mt-6 keep-cols grid max-w-2xl grid-cols-3 gap-3">
             {[["Tools", String(liveCount(id)), `/calculators#${id}`], ["Categories", String(groups.length), "#categories"], ["Suites", String(suites.length), "/suites"]].map(([l, v, h]) => (
               <Link key={l} href={h} className="rounded-lg border border-border bg-surface/60 p-3 transition-colors hover:border-accent-2/60"><div className="text-xs text-muted">{l} →</div><div className="mt-1 text-lg font-semibold text-foreground">{v}</div></Link>
             ))}

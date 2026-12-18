@@ -85,6 +85,7 @@ export function NumberField({
         <input
           id={fid}
           type="number"
+          inputMode="decimal"
           value={value == null ? "" : show(value)}
           onChange={(e) => {
             const n = parseFloat(e.target.value) || 0;

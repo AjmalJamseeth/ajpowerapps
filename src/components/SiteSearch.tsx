@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "@/components/AppLink";
 import { Search } from "lucide-react";
 import type { SearchItem } from "@/lib/searchIndex";
@@ -19,15 +19,29 @@ function score(item: SearchItem, terms: string[]): number {
   return total + (item.kind === "Calculator" ? 0.5 : 0);
 }
 
-export default function SiteSearch({ items, autoFocus = false }: { items: SearchItem[]; autoFocus?: boolean }) {
+// The list is fetched once per visit, the first time a search box is used.
+let cache: Promise<SearchItem[]> | null = null;
+const loadIndex = () => (cache ??= fetch("/search-index.json").then((r) => (r.ok ? r.json() : [])).catch(() => { cache = null; return []; }));
+
+/** domain: on a section page, calculators of the other section are left out. */
+export default function SiteSearch({ domain, autoFocus = false }: { domain?: string; autoFocus?: boolean }) {
   const [q, setQ] = useState("");
+  const [all, setAll] = useState<SearchItem[] | null>(null);
+  const asked = useRef(false);
+  const ensure = useCallback(() => {
+    if (asked.current) return;
+    asked.current = true;
+    loadIndex().then(setAll);
+  }, []);
+  const items = useMemo(() => (all ?? []).filter((s) => !domain || s.kind !== "Calculator" || s.domain === domain), [all, domain]);
 
   // Support /calculators?q=... links (also used by the WebSite search action).
   useEffect(() => {
     const initial = new URLSearchParams(window.location.search).get("q");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL after hydration
-    if (initial) setQ(initial);
-  }, []);
+    if (initial) { setQ(initial); ensure(); }
+    if (autoFocus) ensure();
+  }, [ensure, autoFocus]);
 
   const results = useMemo(() => {
     const terms = norm(q).split(/\s+/).filter((t) => t.length > 0);
@@ -49,14 +63,17 @@ export default function SiteSearch({ items, autoFocus = false }: { items: Search
           type="search"
           value={q}
           autoFocus={autoFocus}
-          onChange={(e) => setQ(e.target.value)}
+          onFocus={ensure}
+          onChange={(e) => { ensure(); setQ(e.target.value); }}
           placeholder="Search, e.g. cable sizing, IEEE 1584, IDMT, earthing"
           className="w-full rounded-lg border border-border bg-surface py-3 pl-10 pr-3 text-sm text-foreground placeholder:text-muted focus:border-accent-2/60 focus:outline-none"
         />
       </label>
       {q.trim() && (
         <div className="mt-2 rounded-lg border border-border bg-surface">
-          {results.length === 0 ? (
+          {all === null ? (
+            <p className="px-4 py-3 text-sm text-muted">Loading…</p>
+          ) : results.length === 0 ? (
             <p className="px-4 py-3 text-sm text-muted">No matches. Try a shorter word or a standard number.</p>
           ) : (
             <ul className="divide-y divide-border/60">

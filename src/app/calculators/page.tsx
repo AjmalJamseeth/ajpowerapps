@@ -4,7 +4,6 @@ import NavBar from "@/components/NavBar";
 import { JsonLd } from "@/components/JsonLd";
 import { collectionJsonLd } from "@/lib/seo";
 import SiteSearch from "@/components/SiteSearch";
-import { buildSearchIndex } from "@/lib/searchIndex";
 import { GROUP_ICONS } from "@/components/groupIcons";
 import { DOMAIN_LIST, groupsOf, liveCount } from "@/lib/domains";
 import { CALCULATOR_GROUPS, ROADMAP_ITEMS, TOTAL_LIVE_COUNT, type CalcCard } from "@/lib/calculatorCatalog";
@@ -51,7 +50,7 @@ export default function CalculatorsIndex() {
           <Link href="/scada" className="text-accent-2 hover:underline">SCADA, IEC 61850 &amp; Automation</Link> — organized into {CALCULATOR_GROUPS.length} categories.
         </p>
         <div className="mt-6">
-          <SiteSearch items={buildSearchIndex()} />
+          <SiteSearch />
         </div>
 
         <div className="sticky top-16 z-10 -mx-6 mt-8 border-b border-border bg-background/95 px-6 py-3 backdrop-blur">

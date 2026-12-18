@@ -440,3 +440,34 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .pn-flow, .pn-bits, .pn-bolt, .trace-divider .td-pulse { animation: none; }
 }
+
+/* =====================================================================
+   Phone layout (audit Dec 2026). Form grids were two fixed columns and a
+   long <select> option or table could push a page wider than the screen.
+   ===================================================================== */
+/* A grid or flex child may shrink below its content's natural width. */
+.grid > *, .flex > * { min-width: 0; }
+input, select, textarea { max-width: 100%; min-width: 0; }
+pre { max-width: 100%; overflow-x: auto; }
+
+@media (max-width: 639px) {
+  /* Fixed multi-column grids become one column (stat tiles opt out with .keep-cols). */
+  .grid.grid-cols-2:not(.keep-cols),
+  .grid.grid-cols-3:not(.keep-cols),
+  .grid.grid-cols-4:not(.keep-cols) { grid-template-columns: minmax(0, 1fr); }
+  .grid.grid-cols-2:not(.keep-cols) > *,
+  .grid.grid-cols-3:not(.keep-cols) > *,
+  .grid.grid-cols-4:not(.keep-cols) > * { grid-column: 1 / -1; }
+  /* A wide table scrolls inside its own box, not the whole page. */
+  :where(div, section, details):has(> table) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  /* Rows of buttons, tabs and chips wrap. */
+  .flex.gap-2:not(.flex-col):not(.flex-nowrap),
+  .flex.gap-3:not(.flex-col):not(.flex-nowrap) { flex-wrap: wrap; }
+  textarea { width: 100%; }
+  /* Long unbroken strings (addresses, OIDs, hashes) break. */
+  main { overflow-wrap: anywhere; }
+}
+/* Touch screens: text links in lists and the footer get a taller touch area. */
+@media (pointer: coarse) {
+  main li > a, footer a, nav[aria-label] a { display: inline-block; padding-block: 0.4rem; }
+}

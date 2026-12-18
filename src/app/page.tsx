@@ -2,7 +2,6 @@ import { TOTAL_EXAMPLES } from "@/lib/workedExamples";
 import Link from "@/components/AppLink";
 import { AUTOMATED_CHECKS } from "@/lib/siteFacts";
 import SiteSearch from "@/components/SiteSearch";
-import { buildSearchIndex } from "@/lib/searchIndex";
 import { categoryHref } from "@/lib/categories";
 import NavBar from "@/components/NavBar";
 import { GROUP_ICONS } from "@/components/groupIcons";
@@ -105,7 +104,7 @@ export default function Home() {
             where it stops — so you understand the answer instead of trusting it blindly.
           </p>
           <div className="mt-8">
-            <SiteSearch items={buildSearchIndex()} />
+            <SiteSearch />
           </div>
           <div className="mt-8 grid max-w-2xl gap-4 sm:grid-cols-2">
             {DOMAIN_LIST.map((d) => (

@@ -8,6 +8,7 @@ export interface SearchItem {
   title: string;
   href: string;
   text: string; // extra searchable text (description, category, standard)
+  domain?: string; // section of a calculator (set in /search-index.json)
 }
 
 export function buildSearchIndex(): SearchItem[] {

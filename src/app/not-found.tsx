@@ -1,12 +1,10 @@
 import Link from "@/components/AppLink";
 import NavBar from "@/components/NavBar";
 import SiteSearch from "@/components/SiteSearch";
-import { buildSearchIndex } from "@/lib/searchIndex";
 
 export const metadata = { title: "Page not found", robots: { index: false } };
 
 export default function NotFound() {
-  const items = buildSearchIndex();
   return (
     <div className="flex flex-1 flex-col">
       <NavBar />
@@ -16,7 +14,7 @@ export default function NotFound() {
         <p className="mt-3 text-muted">
           The address may be mistyped, or the tool has moved. Search for it below or open one of the two sections.
         </p>
-        <div className="mt-6"><SiteSearch items={items} /></div>
+        <div className="mt-6"><SiteSearch /></div>
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
           <Link href="/electrical" className="rounded-xl border border-border bg-surface p-5 hover:border-accent/60">
             <div className="text-xs text-muted">Power · protection · cables · earthing</div>

@@ -24,7 +24,7 @@ export default function ArcFlashLabel({ r, upstream, date }: { r: ArcFlashBusRes
         {danger ? "DANGER" : "WARNING"}
         <div className="text-[10px] font-semibold tracking-normal">{danger ? "No safe PPE category — do not work energized" : "Arc Flash and Shock Hazard — appropriate PPE required"}</div>
       </div>
-      <div className="grid grid-cols-2 gap-x-3 gap-y-1 px-3 py-2">
+      <div className="keep-cols grid grid-cols-2 gap-x-3 gap-y-1 px-3 py-2">
         <div className="col-span-2 border-b pb-1" style={{ borderColor: "#d1d5db" }}>
           <span className="text-sm font-bold">{r.name}</span>{" "}
           <span style={{ color: "#4b5563" }}>
